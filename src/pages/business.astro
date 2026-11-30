@@ -29,11 +29,11 @@ const jsonLd = {
   name: 'Ignite Business',
   serviceType: 'Leadership development for businesses and organizations',
   url: abs(path),
-  description: 'Leadership coaching, development workshops, and team building that help your people uncover purpose and unleash their potential, built on the Mission Portrait™ and the 7 Igniters™.',
+  description: 'Executive coaching, development workshops, and team building that help your people uncover purpose and unleash their potential, built on the Mission Portrait™ and the 7 Igniters™.',
   provider,
   hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Ways We Serve Your Organization', itemListElement: [
       { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Leadership Workshop', description: 'A half-day, hands-on session where your leaders experience the Mission Portrait™ and Working Genius firsthand.', provider } },
-      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Leadership Coaching', description: 'Personalized, strategic coaching sessions for individuals or teams, from 1-on-1 executive coaching to leadership cohorts of up to 10 leaders.', provider } },
+      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Executive Coaching', description: 'Coaching for one leader or a whole leadership team, plus leadership cohorts of up to 10 leaders.', provider } },
       { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Development Workshops', description: 'Hands-on sessions in Working Genius, DISC, Crucial Conversations, 5 Levels of Leadership, Extreme Ownership, and more, tailored for your team.', provider } },
       { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Employee Purpose & Growth', description: 'Equip your employees with the Mission Portrait™ and 7 Igniters™ to uncover purpose and build a growth plan.', provider } },
       { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Certify Your Facilitators', description: 'Train internal leaders to deliver Wildfire content across departments in two 90-minute sessions.', provider } },
@@ -48,7 +48,7 @@ const kellerOfficeFull = await lightboxSrc(kellerOffice);
 <BaseLayout
   heroImage={businessHero}
   title="Ignite Business: Leadership Development"
-  description="Leadership coaching, workshops, keynotes, and facilitator certification that help businesses build purpose-driven leaders and aligned teams."
+  description="Executive coaching for leaders and whole teams, workshops, keynotes, and facilitator certification that help businesses build purpose-driven leaders and aligned teams."
   breadcrumbs={[{ name: 'Business & Organizations', path }]}
   jsonLd={jsonLd}
 >
@@ -59,31 +59,42 @@ const kellerOfficeFull = await lightboxSrc(kellerOffice);
     image={businessHero}
     imageAlt="Wildfire Leadership business workshop"
     title='Ignite<br/><em>Business</em>'
-    subtitle="Leadership coaching, development workshops, and team building that help your people uncover purpose and unleash their potential."
-  />
+    subtitle="Executive coaching, workshops, and team building that help your people uncover purpose and unleash their potential."
+  >
+    <div class="reveal reveal-d2 flex flex-wrap gap-4 mt-8">
+      <a href="/contact?interest=business" class="group inline-flex items-center gap-3 px-7 py-3.5 rounded-full text-sm font-medium tracking-wide text-white bg-ember hover:bg-charcoal transition-colors duration-400">
+        Schedule a consultation
+        <svg class="w-4 h-4 transition-transform duration-400 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+          </svg>
+      </a>
+      <a href="#offer" class="inline-flex items-center px-7 py-3.5 rounded-full text-sm font-medium tracking-wide text-white border border-white/50 hover:bg-white/10 transition-colors duration-400">
+        See what we offer
+      </a>
+    </div>
+  </PageHero>
 
-  <!-- ===== THE PROBLEM ===== -->
-  <section class="relative py-28 md:py-40 bg-charcoal">
+  <!-- ===== KELLER LOGISTICS: near the top, as Bill asked (text, 30 November 2026) ===== -->
+  <section class="relative py-20 md:py-28 bg-cream">
     <div class="max-w-[1400px] mx-auto px-5 md:px-8">
-      <p class="reveal text-xs font-semibold uppercase tracking-[0.3em] text-ember text-center mb-12">The Problem</p>
-
-      <div class="grid md:grid-cols-2 gap-8 md:gap-12 mb-12">
-        <div class="reveal text-center md:text-right">
-          <p class="font-display text-7xl md:text-8xl lg:text-9xl text-ember leading-none">20%</p>
-          <p class="text-white/70 text-base md:text-lg mt-3">of employees feel connected to <strong class="text-white">a clear purpose at work.</strong></p>
-          <p class="text-white/30 text-xs mt-2">Gallup, 2023</p>
-        </div>
-        <div class="reveal reveal-d1 text-center md:text-left">
-          <p class="font-display text-7xl md:text-8xl lg:text-9xl text-ember leading-none">50%</p>
-          <p class="text-white/70 text-base md:text-lg mt-3">of employees report <strong class="text-white">stress and confusion about their role.</strong></p>
-          <p class="text-white/30 text-xs mt-2">Ipsos, 2022</p>
-        </div>
+      <p class="reveal text-xs font-semibold uppercase tracking-[0.3em] text-ember mb-6 text-center">See it in action: Keller Logistics</p>
+      <h2 class="reveal reveal-d1 font-display text-2xl md:text-4xl text-charcoal leading-snug max-w-3xl mx-auto text-center mb-4">
+        Keller Logistics built a Mission Portrait&trade; for the whole company. Then they etched it into their conference room doors.
+      </h2>
+      <p class="reveal reveal-d2 text-stone text-base md:text-lg text-center max-w-2xl mx-auto mb-10">It's a daily reminder of the vision and purpose they share. Tap either portrait to see it full size.</p>
+      <div class="grid md:grid-cols-2 gap-6 mb-10">
+        <button type="button" class="portrait-trigger rounded-xl overflow-hidden shadow-lg cursor-pointer group" data-lightbox-src={kellerAerialFull}>
+          <Img src={kellerAerial} widths={[400, 640, 960, 1240]} sizes="(min-width: 1400px) 655px, (min-width: 768px) 46vw, 100vw" kind="graphic" alt="Keller Logistics company Mission Portrait™ overlaid on aerial view of their facility" class="w-full group-hover:scale-105 transition-transform duration-500" />
+        </button>
+        <button type="button" class="portrait-trigger rounded-xl overflow-hidden shadow-lg cursor-pointer group" data-lightbox-src={kellerOfficeFull}>
+          <Img src={kellerOffice} widths={[400, 640, 960, 1240]} sizes="(min-width: 1400px) 655px, (min-width: 768px) 46vw, 100vw" kind="graphic" alt="Keller Logistics Mission Portrait™ etched into the glass doors of their main conference room" class="w-full group-hover:scale-105 transition-transform duration-500" />
+        </button>
       </div>
-
       <div class="reveal max-w-2xl mx-auto text-center">
-        <p class="font-display text-xl md:text-2xl text-white/90 leading-relaxed">
-          The success of your business depends on your people. They don't have to feel stuck, overwhelmed, or lacking vision.
+        <p class="text-charcoal text-base md:text-lg leading-relaxed italic">
+          "Wildfire Leadership guided us in aligning our vision and purpose, uniting our teams, and driving lasting success."
         </p>
+        <TestimonialAttribution name="Bryan Keller" title="CEO, Keller Logistics" class="mt-4" />
       </div>
     </div>
   </section>
@@ -110,6 +121,105 @@ const kellerOfficeFull = await lightboxSrc(kellerOffice);
     </div>
   </section>
 
+  <!-- ===== WAYS WE SERVE YOUR ORGANIZATION ===== -->
+  <section id="offer" class="relative py-24 md:py-32 bg-warm-white scroll-mt-24">
+    <div class="max-w-[1400px] mx-auto px-5 md:px-8">
+      <div class="text-center mb-16 md:mb-20">
+        <p class="reveal text-xs font-semibold uppercase tracking-[0.3em] text-ember mb-6">What We Offer</p>
+        <h2 class="reveal reveal-d1 font-display text-3xl md:text-4xl lg:text-5xl text-charcoal leading-[1.1]">
+          Ways We Serve Your Organization
+        </h2>
+        <p class="reveal reveal-d2 text-stone text-base md:text-lg mt-6 max-w-3xl mx-auto leading-relaxed">
+          Pick one, combine a few, or build toward a company-wide rollout. It's all built on the <a href="/mission-portrait" class="text-ember hover:underline">Mission Portrait™</a> and the <a href="/7-igniters" class="text-ember hover:underline">7 Igniters™</a>, plus over 20 proven assessments and resources.
+        </p>
+      </div>
+
+      <!-- ── OFFERINGS GRID. Executive coaching first: one leader or a whole team (Bill, 30 November 2026) ── -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-12 max-w-6xl mx-auto mb-16">
+        {[
+          {
+            title: "Executive Coaching",
+            href: "/leadership-coaching",
+            link: "See executive coaching",
+            desc: "Coaching for one leader, or for your whole leadership team. Leadership cohorts of up to 10 leaders are another option.",
+          },
+          {
+            title: "Leadership Workshop",
+            desc: "A half-day, hands-on session. Your leaders work through the Mission Portrait™ and Working Genius together, building clarity and alignment across your team.",
+          },
+          {
+            title: "Development Workshops",
+            href: "/workshops",
+            link: "See all workshops",
+            desc: "Hands-on sessions in Working Genius, DISC, Crucial Conversations, 5 Levels of Leadership, Extreme Ownership, and more. Tailored to your team.",
+          },
+          {
+            title: "Employee Purpose & Growth",
+            desc: "Give your employees the Mission Portrait™ and the 7 Igniters™. They uncover their purpose, build a growth plan, and bring their best to work.",
+          },
+          {
+            title: "Certify Your Facilitators",
+            href: "/facilitators",
+            link: "See facilitator certification",
+            desc: "Train your own leaders to deliver Wildfire content across departments. After two 90-minute sessions, they're ready to guide employees through the full curriculum.",
+          },
+          {
+            title: "Keynote Speaking",
+            desc: "A keynote on purpose-driven leadership for your conference, retreat, or company event. Practical, inspiring, and tailored to your audience.",
+          },
+        ].map((card, i) => (
+          <div class:list={["reveal border-t border-charcoal/15 pt-6", i > 0 && `reveal-d${Math.min(i, 2)}`]}>
+            <h3 class="font-display text-2xl text-charcoal mb-3">{card.title}</h3>
+            <p class="text-sm text-stone leading-relaxed">{card.desc}</p>
+            {card.href && (
+              <a href={card.href} class="group mt-4 inline-flex items-center gap-2 text-sm font-medium text-charcoal hover:text-ember transition-colors duration-300">
+                {card.link}
+                <svg class="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </a>
+            )}
+          </div>
+        ))}
+      </div>
+
+      <div class="reveal text-center">
+        <a href="/contact?interest=business" class="group inline-flex items-center gap-3 px-8 py-4 rounded-full text-sm font-medium tracking-wide text-white bg-charcoal hover:bg-ember transition-all duration-400 hover:shadow-lg hover:shadow-ember/20">
+          Schedule a consultation
+          <svg class="w-4 h-4 transition-transform duration-400 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== THE PROBLEM ===== -->
+  <section class="relative pt-24 md:pt-32 pb-4 md:pb-8 bg-charcoal">
+    <div class="max-w-[1400px] mx-auto px-5 md:px-8">
+      <p class="reveal text-xs font-semibold uppercase tracking-[0.3em] text-ember text-center mb-12">The Problem</p>
+
+      <div class="grid md:grid-cols-2 gap-8 md:gap-12 mb-12">
+        <div class="reveal text-center md:text-right">
+          <p class="font-display text-7xl md:text-8xl lg:text-9xl text-ember leading-none">20%</p>
+          <p class="text-white/70 text-base md:text-lg mt-3">of employees feel connected to <strong class="text-white">a clear purpose at work.</strong></p>
+          <p class="text-white/30 text-xs mt-2">Gallup, 2023</p>
+        </div>
+        <div class="reveal reveal-d1 text-center md:text-left">
+          <p class="font-display text-7xl md:text-8xl lg:text-9xl text-ember leading-none">50%</p>
+          <p class="text-white/70 text-base md:text-lg mt-3">of employees report <strong class="text-white">stress and confusion about their role.</strong></p>
+          <p class="text-white/30 text-xs mt-2">Ipsos, 2022</p>
+        </div>
+      </div>
+
+      <div class="reveal max-w-2xl mx-auto text-center">
+        <p class="font-display text-xl md:text-2xl text-white/90 leading-relaxed">
+          The success of your business depends on your people. They don't have to feel stuck, overwhelmed, or lacking vision.
+        </p>
+      </div>
+    </div>
+  </section>
+
   <!-- ===== CASE STUDY: FLATROCK BRIDGE GROUP ===== -->
   <section class="relative py-28 md:py-36 bg-charcoal overflow-hidden">
 
@@ -120,7 +230,7 @@ const kellerOfficeFull = await lightboxSrc(kellerOffice);
           Flatrock Bridge Group:<br/><em class="text-ember">One partnership in practice</em>
         </h2>
         <p class="reveal reveal-d2 text-white/60 text-base md:text-lg mt-6 max-w-3xl mx-auto leading-relaxed">
-          Over a 6+ year partnership, Wildfire's leadership development transformed both frontline and executive teams — equipping them with tools for clarity, communication, and ownership.
+          Over a 6+ year partnership, Wildfire's leadership development transformed both frontline and executive teams. They gained tools for clarity, communication, and ownership.
         </p>
       </div>
 
@@ -187,111 +297,33 @@ const kellerOfficeFull = await lightboxSrc(kellerOffice);
     </div>
   </section>
 
-  <!-- ===== WAYS WE SERVE YOUR ORGANIZATION ===== -->
-  <section class="relative py-24 md:py-32 bg-warm-white">
-    <div class="max-w-[1400px] mx-auto px-5 md:px-8">
-      <div class="text-center mb-6">
-        <p class="reveal text-xs font-semibold uppercase tracking-[0.3em] text-ember mb-6">What We Offer</p>
-        <h2 class="reveal reveal-d1 font-display text-3xl md:text-4xl lg:text-5xl text-charcoal leading-[1.1]">
-          Ways We Serve Your Organization
-        </h2>
-        <p class="reveal reveal-d2 text-stone text-base md:text-lg mt-6 max-w-3xl mx-auto leading-relaxed">
-          Every engagement is built on two proprietary tools — the <a href="/mission-portrait" class="text-ember hover:underline">Mission Portrait™</a> and the <a href="/7-igniters" class="text-ember hover:underline">7 Igniters™</a> — supported by over 20 proven assessments and resources.
-        </p>
-      </div>
-      <p class="reveal reveal-d2 text-center text-sm text-stone/70 italic mb-16 md:mb-20">Each offering stands on its own — pick one, combine a few, or build toward a full rollout. There's no required order.</p>
-
-      <!-- ── OFFERINGS GRID ── -->
-      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-12 max-w-6xl mx-auto mb-16">
-        {[
-          {
-            title: "Leadership Workshop",
-            desc: "A half-day, hands-on session where your leaders experience the Mission Portrait™ and Working Genius firsthand — building clarity and alignment across your team.",
-          },
-          {
-            title: "Leadership Coaching",
-            href: "/leadership-coaching",
-            link: "See leadership coaching",
-            desc: "Personalized, strategic coaching sessions for individuals or teams — from 1-on-1 executive coaching to leadership cohorts of up to 10 leaders.",
-          },
-          {
-            title: "Development Workshops",
-            href: "/workshops",
-            link: "See all workshops",
-            desc: "Hands-on sessions in Working Genius, DISC, Crucial Conversations, 5 Levels of Leadership, Extreme Ownership, and more — tailored for your team.",
-          },
-          {
-            title: "Employee Purpose & Growth",
-            desc: "Equip your employees with the Mission Portrait™ and 7 Igniters™ — helping them uncover purpose, build a growth plan, and bring their best to your organization.",
-          },
-          {
-            title: "Certify Your Facilitators",
-            href: "/facilitators",
-            link: "See facilitator certification",
-            desc: "Train internal leaders to deliver Wildfire content across departments — two 90-minute sessions and they're equipped to guide employees through the full curriculum.",
-          },
-          {
-            title: "Keynote Speaking",
-            desc: "Energize your team at conferences, retreats, or company events with a keynote on purpose-driven leadership — practical, inspiring, and tailored to your audience.",
-          },
-        ].map((card, i) => (
-          <div class:list={["reveal border-t border-charcoal/15 pt-6", i > 0 && `reveal-d${Math.min(i, 2)}`]}>
-            <h3 class="font-display text-2xl text-charcoal mb-3">{card.title}</h3>
-            <p class="text-sm text-stone leading-relaxed">{card.desc}</p>
-            {card.href && (
-              <a href={card.href} class="group mt-4 inline-flex items-center gap-2 text-sm font-medium text-charcoal hover:text-ember transition-colors duration-300">
-                {card.link}
-                <svg class="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                </svg>
-              </a>
-            )}
-          </div>
-        ))}
-      </div>
-
-      <div class="reveal text-center">
-        <a href="/contact?interest=business" class="group inline-flex items-center gap-3 px-8 py-4 rounded-full text-sm font-medium tracking-wide text-white bg-charcoal hover:bg-ember transition-all duration-400 hover:shadow-lg hover:shadow-ember/20">
-          Schedule a Consultation
-          <svg class="w-4 h-4 transition-transform duration-400 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-          </svg>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== OUR TOOLS ===== -->
+  <!-- ===== TESTIMONIALS ===== -->
   <section class="relative py-24 md:py-32 bg-white">
     <div class="max-w-[1400px] mx-auto px-5 md:px-8">
-      <div class="text-center mb-16 md:mb-20">
-        <p class="reveal text-xs font-semibold uppercase tracking-[0.3em] text-ember mb-6">Our Tools</p>
-        <h2 class="reveal reveal-d1 font-display text-3xl md:text-4xl lg:text-5xl text-charcoal leading-[1.1]">
-          Built on Proven <em>Frameworks</em>
-        </h2>
-      </div>
-
-      <div class="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-        <a href="/mission-portrait" class="reveal group bg-warm-white rounded-2xl border border-sand/50 overflow-hidden hover:border-ember/30 transition-colors duration-300">
-          <Img src={missionPortraitGraphic} alt="Mission Portrait™ framework diagram showing Core Values, Vision, Mission, Passage, and ID components" widths={[440, 660, 880]} sizes="(min-width: 920px) 436px, (min-width: 768px) 47vw, 100vw" kind="graphic" alpha class="w-full" />
-          <div class="p-6 md:p-8">
-            <h3 class="font-display text-xl text-charcoal leading-[1.1] mb-2">Mission Portrait™</h3>
-            <p class="text-stone text-sm leading-relaxed mb-3">
-              A visual guide that maps core values, vision, and mission — built for individuals, departments, or the entire organization.
-            </p>
-            <p class="text-ember text-sm font-medium group-hover:underline">See the Mission Portrait&trade; &rarr;</p>
+      <div class="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+        {[
+          {
+            quote: "Wildfire Leadership provided my organization with a renewed, laser focus on our mission, vision, and culture — and unleashed renewed purpose for my team.",
+            name: "Mike Remer",
+            title: "Global Client Manager, Hewlett Packard",
+          },
+          {
+            quote: "Wildfire helped our team gain clarity and alignment. The coaching is practical and gives us tools we actually use every day.",
+            name: "Rob Herron",
+            title: "Owner, Herron's Amish Furniture",
+          },
+          {
+            quote: "Wildfire delivers workshops that are engaging, actionable, and tailored to our team. Their approach strengthens communication across departments and drives real alignment — a valuable investment in our people and our company.",
+            name: "Amy Bains",
+            title: "Human Resources, Herron's Amish Furniture",
+          },
+        ].map((t, i) => (
+          <div class:list={["reveal bg-warm-white rounded-xl border border-sand/50 p-8 flex flex-col", i > 0 && `reveal-d${i}`]}>
+            <svg class="w-7 h-7 text-ember/25 mb-4 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
+            <p class="text-charcoal text-sm leading-relaxed italic flex-1 mb-5">{t.quote}</p>
+            <TestimonialAttribution name={t.name} title={t.title} class="border-t border-sand pt-4" />
           </div>
-        </a>
-        <a href="/7-igniters" class="reveal reveal-d1 group bg-warm-white rounded-2xl border border-sand/50 overflow-hidden hover:border-ember/30 transition-colors duration-300">
-          <Img src={sevenIgnitersDiagram} alt="The 7 Igniters™ framework: Uncover Your Purpose, Discover Your Ideal, Create a Sense of Urgency, Complete Assessments, Identify Order of Priorities, Build Your Team, Unleash Potential" widths={[440, 660, 880]} sizes="(min-width: 920px) 436px, (min-width: 768px) 47vw, 100vw" kind="graphic" class="w-full" />
-          <div class="p-6 md:p-8">
-            <h3 class="font-display text-xl text-charcoal leading-[1.1] mb-2">The 7 Igniters™</h3>
-            <p class="text-stone text-sm leading-relaxed mb-3">
-              The primary coaching framework for business — seven stages of growth supported by over 20 proven tools and assessments.
-            </p>
-            <p class="text-ember text-sm font-medium group-hover:underline">See the 7 Igniters&trade; &rarr;</p>
-          </div>
-        </a>
+        ))}
       </div>
     </div>
   </section>
@@ -305,72 +337,45 @@ const kellerOfficeFull = await lightboxSrc(kellerOffice);
           Ready to Go <em>Organization-Wide?</em>
         </h2>
         <p class="reveal reveal-d2 text-stone text-base md:text-lg mt-6 max-w-3xl mx-auto leading-relaxed">
-          For organizations that want to embed purpose-driven leadership into their culture, here's how most companies roll it out.
+          Here's how most companies roll it out.
         </p>
       </div>
 
       <!-- ── 3-STEP IMPLEMENTATION ── -->
-      <div class="grid md:grid-cols-3 gap-6 mb-12">
+      <div class="grid md:grid-cols-3 gap-6 mb-8">
         {[
           {
             step: "01",
             heading: "Leadership Workshop",
-            desc: "A half-day, hands-on session where select leaders experience the Mission Portrait™ and Working Genius firsthand — building clarity and alignment before introducing the tools to their teams.",
+            desc: "A half-day, hands-on session. Select leaders experience the Mission Portrait™ and Working Genius first, before the tools reach their teams.",
           },
           {
             step: "02",
             heading: "Certify Your Facilitators",
-            desc: "Two 90-minute certification sessions equip internal leaders to deliver Wildfire content across departments — guiding employees through purpose-driven growth using our signature tools.",
+            desc: "Two 90-minute certification sessions equip your internal leaders to deliver Wildfire content across departments.",
           },
           {
             step: "03",
             heading: "Launch & License",
-            desc: "Annual licensing gives your organization access to all curriculum materials — print and digital — plus leadership development sessions, planning tools, and ongoing support.",
+            desc: "Annual licensing gives you all curriculum materials, print and digital, plus leadership development sessions, planning tools, and ongoing support.",
           },
         ].map((item, i) => (
           <div class:list={["reveal bg-white rounded-xl border border-sand/50 p-8 md:p-10", `reveal-d${i + 1}`]}>
             <p class="font-display text-4xl text-ember/80 mb-4">{item.step}</p>
-            <h4 class="text-xl font-medium text-charcoal mb-3">{item.heading}</h4>
+            <h3 class="text-xl font-medium text-charcoal mb-3">{item.heading}</h3>
             <p class="text-stone text-sm leading-relaxed">{item.desc}</p>
           </div>
         ))}
       </div>
 
-      <!-- Keller Proof -->
-      <div class="reveal bg-cream rounded-2xl border border-sand/50 p-8 md:p-10">
-        <p class="text-xs font-semibold uppercase tracking-[0.3em] text-ember mb-6 text-center">See It in Action — Keller Logistics</p>
-        <p class="font-display text-xl md:text-2xl text-charcoal leading-snug max-w-2xl mx-auto text-center mb-4">
-          Keller Logistics completed the Mission Portrait™ as a company and etched it into their conference room doors — a daily reminder of shared vision and purpose that every employee walks through.
-        </p>
-        <p class="text-stone text-sm text-center mb-8">Click either portrait to view it full size.</p>
-        <div class="grid md:grid-cols-2 gap-6 mb-8">
-          <button type="button" class="portrait-trigger rounded-xl overflow-hidden shadow-lg cursor-pointer group" data-lightbox-src={kellerAerialFull}>
-            <Img src={kellerAerial} widths={[400, 640, 960, 1240]} sizes="(min-width: 1400px) 615px, (min-width: 768px) 45vw, 100vw" kind="graphic" alt="Keller Logistics company Mission Portrait™ overlaid on aerial view of their facility" class="w-full group-hover:scale-105 transition-transform duration-500" />
-          </button>
-          <button type="button" class="portrait-trigger rounded-xl overflow-hidden shadow-lg cursor-pointer group" data-lightbox-src={kellerOfficeFull}>
-            <Img src={kellerOffice} widths={[400, 640, 960, 1240]} sizes="(min-width: 1400px) 615px, (min-width: 768px) 45vw, 100vw" kind="graphic" alt="Keller Logistics Mission Portrait™ etched into the glass doors of their main conference room" class="w-full group-hover:scale-105 transition-transform duration-500" />
-          </button>
-        </div>
-        <div class="max-w-2xl mx-auto text-center">
-          <p class="text-charcoal text-base md:text-lg leading-relaxed italic">
-            "Wildfire Leadership guided us in aligning our vision and purpose, uniting our teams, and driving lasting success."
-          </p>
-          <TestimonialAttribution name="Bryan Keller" title="CEO, Keller Logistics" class="mt-4" />
-        </div>
-      </div>
-
-      <div class="reveal mt-8 max-w-3xl mx-auto">
-        <div class="bg-white rounded-xl border border-sand/50 p-6 md:p-8 text-center">
-          <p class="text-sm text-stone leading-relaxed">
-            Need a flexible option? A fully digitized, plug-and-play version of the Mission Portrait™ is available for businesses that need a low-facilitation path. Includes video-based delivery and digital workbooks.
-          </p>
-        </div>
-      </div>
+      <p class="reveal max-w-3xl mx-auto text-center text-sm text-stone leading-relaxed">
+        Need a lighter option? A fully digital, plug-and-play Mission Portrait™ is available for businesses that need less facilitation. It includes video-based delivery and digital workbooks.
+      </p>
 
       <div class="reveal mt-10 text-center">
-        <a href="/contact?interest=business-licensing" class="group inline-flex items-center gap-3 px-8 py-4 rounded-full text-sm font-medium tracking-wide text-white bg-charcoal hover:bg-ember transition-all duration-400 hover:shadow-lg hover:shadow-ember/20">
-          Bring Ignite to Your Organization
-          <svg class="w-4 h-4 transition-transform duration-400 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <a href="/contact?interest=business" class="group inline-flex items-center gap-3 px-8 py-4 rounded-full text-sm font-medium tracking-wide text-white bg-charcoal hover:bg-ember transition-all duration-400 hover:shadow-lg hover:shadow-ember/20">
+          Ask about a company-wide rollout
+          <svg class="w-4 h-4 transition-transform duration-400 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8l4 4m0 0l-4 4m4-4H3" />
           </svg>
         </a>
@@ -405,62 +410,37 @@ const kellerOfficeFull = await lightboxSrc(kellerOffice);
     </div>
   </section>
 
-  <!-- ===== TESTIMONIALS ===== -->
+  <!-- ===== OUR TOOLS ===== -->
   <section class="relative py-24 md:py-32 bg-white">
     <div class="max-w-[1400px] mx-auto px-5 md:px-8">
-      <div class="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
-        {[
-          {
-            quote: "Wildfire Leadership provided my organization with a renewed, laser focus on our mission, vision, and culture — and unleashed renewed purpose for my team.",
-            name: "Mike Remer",
-            title: "Global Client Manager, Hewlett Packard",
-          },
-          {
-            quote: "Wildfire helped our team gain clarity and alignment. The coaching is practical and gives us tools we actually use every day.",
-            name: "Rob Herron",
-            title: "Owner, Herron's Amish Furniture",
-          },
-          {
-            quote: "Wildfire delivers workshops that are engaging, actionable, and tailored to our team. Their approach strengthens communication across departments and drives real alignment — a valuable investment in our people and our company.",
-            name: "Amy Bains",
-            title: "Human Resources, Herron's Amish Furniture",
-          },
-        ].map((t, i) => (
-          <div class:list={["reveal bg-warm-white rounded-xl border border-sand/50 p-8 flex flex-col", i > 0 && `reveal-d${i}`]}>
-            <svg class="w-7 h-7 text-ember/25 mb-4 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
-            <p class="text-charcoal text-sm leading-relaxed italic flex-1 mb-5">{t.quote}</p>
-            <TestimonialAttribution name={t.name} title={t.title} class="border-t border-sand pt-4" />
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== WHY WILDFIRE ===== -->
-  <section class="relative py-24 md:py-32 bg-warm-white">
-    <div class="max-w-[1400px] mx-auto px-5 md:px-8">
       <div class="text-center mb-16 md:mb-20">
-        <p class="reveal text-xs font-semibold uppercase tracking-[0.3em] text-ember mb-4">What Makes Us Different</p>
+        <p class="reveal text-xs font-semibold uppercase tracking-[0.3em] text-ember mb-6">Our Tools</p>
         <h2 class="reveal reveal-d1 font-display text-3xl md:text-4xl lg:text-5xl text-charcoal leading-[1.1]">
-          Why <em>Wildfire?</em>
+          Built on Proven <em>Frameworks</em>
         </h2>
       </div>
 
-      <div class="grid md:grid-cols-3 gap-x-10 gap-y-12 max-w-6xl mx-auto">
-        <div class="reveal border-t border-charcoal/15 pt-6">
-          <h3 class="font-display text-2xl text-charcoal mb-3">Visual, Not Theoretical</h3>
-          <p class="text-sm text-stone leading-relaxed">Most frameworks stay in a binder. The Mission Portrait™ is a visual tool your people see, use, and reference every day — like Keller Logistics etching theirs into their conference room doors.</p>
-        </div>
-
-        <div class="reveal reveal-d1 border-t border-charcoal/15 pt-6">
-          <h3 class="font-display text-2xl text-charcoal mb-3">Action-Oriented</h3>
-          <p class="text-sm text-stone leading-relaxed">The 7 Igniters™ doesn't stop at insights — it builds a concrete action plan. Each step moves your people from understanding to implementation, with measurable outcomes along the way.</p>
-        </div>
-
-        <div class="reveal reveal-d2 border-t border-charcoal/15 pt-6">
-          <h3 class="font-display text-2xl text-charcoal mb-3">Works at Every Level</h3>
-          <p class="text-sm text-stone leading-relaxed">Individual, departmental, and organizational — the same framework scales from a single employee's clarity session to a company-wide culture transformation, supported by 20+ proven assessments.</p>
-        </div>
+      <div class="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+        <a href="/mission-portrait" class="reveal group bg-warm-white rounded-2xl border border-sand/50 overflow-hidden hover:border-ember/30 transition-colors duration-300">
+          <Img src={missionPortraitGraphic} alt="Mission Portrait™ framework diagram showing Core Values, Vision, Mission, Passage, and ID components" widths={[440, 660, 880]} sizes="(min-width: 920px) 436px, (min-width: 768px) 47vw, 100vw" kind="graphic" alpha class="w-full" />
+          <div class="p-6 md:p-8">
+            <h3 class="font-display text-xl text-charcoal leading-[1.1] mb-2">Mission Portrait™</h3>
+            <p class="text-stone text-sm leading-relaxed mb-3">
+              A visual guide that maps core values, vision, and mission. Built for individuals, departments, or the entire organization.
+            </p>
+            <p class="text-ember text-sm font-medium group-hover:underline">See the Mission Portrait&trade; &rarr;</p>
+          </div>
+        </a>
+        <a href="/7-igniters" class="reveal reveal-d1 group bg-warm-white rounded-2xl border border-sand/50 overflow-hidden hover:border-ember/30 transition-colors duration-300">
+          <Img src={sevenIgnitersDiagram} alt="The 7 Igniters™ framework: Uncover Your Purpose, Discover Your Ideal, Create a Sense of Urgency, Complete Assessments, Identify Order of Priorities, Build Your Team, Unleash Potential" widths={[440, 660, 880]} sizes="(min-width: 920px) 436px, (min-width: 768px) 47vw, 100vw" kind="graphic" class="w-full" />
+          <div class="p-6 md:p-8">
+            <h3 class="font-display text-xl text-charcoal leading-[1.1] mb-2">The 7 Igniters™</h3>
+            <p class="text-stone text-sm leading-relaxed mb-3">
+              The primary coaching framework for business: seven stages of growth, supported by over 20 proven tools and assessments.
+            </p>
+            <p class="text-ember text-sm font-medium group-hover:underline">See the 7 Igniters&trade; &rarr;</p>
+          </div>
+        </a>
       </div>
     </div>
   </section>
@@ -468,8 +448,9 @@ const kellerOfficeFull = await lightboxSrc(kellerOffice);
   <!-- ===== CTA ===== -->
   <CallToAction
     title='Ignite your<br/><em class="ember-gradient">organization.</em>'
+    description="Tell us about your team and your goals. We'll recommend the right next step."
     image={businessWorkshopClose}
-    buttonText="Schedule a Consultation"
+    buttonText="Schedule a consultation"
     buttonHref="/contact?interest=business"
   />
 
