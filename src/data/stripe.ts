@@ -11,7 +11,8 @@
 
 export const stripeLinks = {
   missionPortrait: {
-    selfGuided: "https://buy.stripe.com/aFacN44WD7ht4EC0Mc2880b",
+    // The Builder's own checkout: it creates the portrait link and emails it.
+    selfGuided: "https://missionportrait.wildfireleadership.com/buy?from=site",
     facilitated: "https://buy.stripe.com/dRm3cubl159l3Ay52s2880c",
   },
   sevenIgniters: {
