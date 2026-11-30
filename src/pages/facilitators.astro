@@ -36,54 +36,71 @@ const jsonLd = {
   <PageHero
     variant="light"
     title='Become a Certified<br/><em>Wildfire Facilitator</em>'
-    subtitle="Do you have a passion to help others uncover their purpose and unleash their potential?"
-  />
+    subtitle="Certification trains you to lead Wildfire's tools yourself: the Mission Portrait™, the 7 Igniters™, and proven team assessments. Training is a 90-minute workshop."
+  >
+    <div class="reveal reveal-d3 flex flex-wrap gap-4 mt-10">
+      <a href="/contact?interest=facilitator" class="group inline-flex items-center gap-3 px-7 py-3.5 rounded-full text-sm font-medium tracking-wide text-white bg-charcoal hover:bg-ember transition-colors duration-300">
+        Start your certification
+        <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+          </svg>
+      </a>
+      <a href="#tracks" class="inline-flex items-center px-7 py-3.5 rounded-full text-sm font-medium tracking-wide text-charcoal border border-charcoal/20 hover:border-ember hover:text-ember transition-colors duration-300">
+        See the three tracks
+      </a>
+    </div>
+  </PageHero>
 
-  <!-- ===== INTRO — White bg ===== -->
-  <section class="relative py-24 md:py-32 bg-white">
+  <!-- ===== THE THREE TRACKS: plain cards, no icon tiles (Will 2026-11-25) ===== -->
+  <section id="tracks" class="relative py-24 md:py-32 bg-warm-white scroll-mt-24">
     <div class="max-w-[1400px] mx-auto px-5 md:px-8">
-      <div class="max-w-3xl">
-        <p class="reveal text-xs font-semibold uppercase tracking-[0.3em] text-ember mb-6">Certification Programs</p>
-        <p class="reveal reveal-d1 font-display text-3xl md:text-4xl lg:text-[2.75rem] text-charcoal leading-[1.25]">
-          Enroll in a 90-minute Wildfire Leadership training workshop to become certified as a facilitator and share the impactful tools and frameworks with others.
-        </p>
+      <div class="mb-12 md:mb-16 max-w-3xl">
+        <p class="reveal text-xs font-semibold uppercase tracking-[0.3em] text-ember mb-6">Certification Tracks</p>
+        <h2 class="reveal reveal-d1 font-display text-3xl md:text-4xl lg:text-5xl text-charcoal leading-[1.1]">
+          Pick the tool you <em>want to lead.</em>
+        </h2>
       </div>
+      <div class="grid md:grid-cols-3 gap-5 md:gap-6">
+        {[
+          { title: 'Mission Portrait™ Certification', desc: 'Guide individuals and groups through the Mission Portrait™ process.' },
+          { title: '7 Igniters™ Certification', desc: 'Coach people through the seven stages that turn their Mission Portrait™ into a roadmap for their dreams.' },
+          { title: 'Assessment Certification', desc: 'Lead individuals and teams through Working Genius, DISC, 5 Levels of Leadership, Ideal Team Player, and 5 Dysfunctions.' },
+        ].map((t, i) => (
+          <div class:list={["reveal bg-white rounded-2xl border border-sand/50 p-8 md:p-10", i > 0 && `reveal-d${i}`]}>
+            <h3 class="font-display text-2xl md:text-3xl text-charcoal mb-4">{t.title}</h3>
+            <p class="text-base text-stone leading-relaxed">{t.desc}</p>
+          </div>
+        ))}
+      </div>
+      <p class="reveal mt-8 text-base text-stone">Certified facilitators join our network of Wildfire Facilitators for ongoing encouragement and professional development.</p>
     </div>
   </section>
 
-  <!-- ===== CERTIFICATION CARDS: three plain cards, one action under them (no icon tiles, Will 2026-11-25) ===== -->
-  <section class="relative py-24 md:py-32 bg-warm-white">
+  <!-- ===== HOW TO START ===== -->
+  <section class="relative py-24 md:py-32 bg-white">
     <div class="max-w-[1400px] mx-auto px-5 md:px-8">
-      <div class="grid md:grid-cols-3 gap-5 md:gap-6">
-
-        <!-- Card 1: Mission Portrait™ -->
-        <div class="reveal bg-white rounded-2xl border border-sand/50 p-8 md:p-10">
-          <h3 class="font-display text-2xl md:text-3xl text-charcoal mb-4">Mission Portrait™ Certification</h3>
-          <p class="text-base text-stone leading-relaxed">
-            Guide individuals and groups through the Mission Portrait™ process. Join a network of Wildfire Facilitators for ongoing encouragement and professional development.
-          </p>
-        </div>
-
-        <!-- Card 2: 7 Igniters™ -->
-        <div class="reveal reveal-d1 bg-white rounded-2xl border border-sand/50 p-8 md:p-10">
-          <h3 class="font-display text-2xl md:text-3xl text-charcoal mb-4">7 Igniters™ Certification</h3>
-          <p class="text-base text-stone leading-relaxed">
-            Gain tools to coach individuals through stages that help create a roadmap to live their Mission Portrait™ and accomplish their dreams.
-          </p>
-        </div>
-
-        <!-- Card 3: Assessment -->
-        <div class="reveal bg-white rounded-2xl border border-sand/50 p-8 md:p-10">
-          <h3 class="font-display text-2xl md:text-3xl text-charcoal mb-4">Assessment Certification</h3>
-          <p class="text-base text-stone leading-relaxed">
-            As a certified Wildfire Leadership facilitator, you'll be equipped to lead individuals and teams through proven assessments including Working Genius, DISC, 5 Levels of Leadership, Ideal Team Player, and 5 Dysfunctions.
-          </p>
-        </div>
-
+      <div class="mb-12 md:mb-16 max-w-3xl">
+        <p class="reveal text-xs font-semibold uppercase tracking-[0.3em] text-ember mb-6">How to Start</p>
+        <h2 class="reveal reveal-d1 font-display text-3xl md:text-4xl lg:text-5xl text-charcoal leading-[1.1]">
+          Three <em>steps.</em>
+        </h2>
       </div>
-      <div class="reveal mt-12 text-center">
+      <ol class="grid md:grid-cols-3 gap-5 md:gap-6">
+        {[
+          { n: '01', title: 'Fill out a short form', desc: "Tell us which track you want and how many people you'd like certified." },
+          { n: '02', title: 'Hear back from us', desc: "We'll reply with pricing and next steps." },
+          { n: '03', title: 'Get certified', desc: "Complete the 90-minute training workshop. Then you're ready to lead." },
+        ].map((s, i) => (
+          <li class:list={["reveal bg-warm-white rounded-2xl border border-sand/50 p-8 md:p-10", i > 0 && `reveal-d${i}`]}>
+            <p class="font-display text-4xl text-ember/80 mb-4">{s.n}</p>
+            <h3 class="text-xl font-medium text-charcoal mb-3">{s.title}</h3>
+            <p class="text-base text-stone leading-relaxed">{s.desc}</p>
+          </li>
+        ))}
+      </ol>
+      <div class="reveal mt-12">
         <a href="/contact?interest=facilitator" class="group inline-flex items-center gap-3 px-8 py-4 rounded-full text-sm font-medium tracking-wide text-white bg-charcoal hover:bg-ember transition-colors duration-300">
-          Ask about certification
+          Start your certification
           <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8l4 4m0 0l-4 4m4-4H3" />
           </svg>
@@ -92,7 +109,7 @@ const jsonLd = {
     </div>
   </section>
 
-  <!-- ===== FACILITATOR NETWORK — Cream bg ===== -->
+  <!-- ===== FACILITATOR NETWORK, cream bg ===== -->
   <section class="relative py-24 md:py-32 bg-cream">
     <div class="max-w-[1400px] mx-auto px-5 md:px-8">
       <div class="max-w-3xl mx-auto text-center">
@@ -105,7 +122,7 @@ const jsonLd = {
         </p>
         <div class="reveal reveal-d3 mt-10">
           <a href="/contact?interest=facilitator" class="group inline-flex items-center gap-3 text-sm font-medium tracking-wide text-charcoal border-b border-charcoal/30 pb-1 hover:border-ember hover:text-ember transition-colors duration-400">
-            Join the network
+            Start your certification
             <svg class="w-4 h-4 transition-transform duration-400 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8l4 4m0 0l-4 4m4-4H3" />
             </svg>
@@ -142,8 +159,8 @@ const jsonLd = {
   <!-- ===== CTA CLOSER ===== -->
   <CallToAction
     title='Start your<br/><em class="ember-gradient">certification.</em>'
-    description="Take the first step toward becoming a certified Wildfire facilitator and impacting the lives of others."
-    buttonText="Apply for Certification"
+    description="Fill out a short form and we'll reply with pricing and next steps."
+    buttonText="Start your certification"
     buttonHref="/contact?interest=facilitator"
   />
 
