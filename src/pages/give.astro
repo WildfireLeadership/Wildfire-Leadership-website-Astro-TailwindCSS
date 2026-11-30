@@ -1,0 +1,67 @@
+---
+/**
+ * How to make a gift (30 November 2026). A church member searched the site for a way to give and
+ * found none. The wording and address come from Bill's own letter: "you can give online to Wildfire
+ * Foundation or mail a check payable to Wildfire Foundation. Wildfire Foundation, 2861 Rivertowne
+ * Parkway, Mount Pleasant, SC 29466."
+ *
+ * No online giving link yet: none is in this repo. Add a "Give online" button here only with a URL
+ * Bill confirms. Say nothing about tax deductibility until Bill confirms the wording.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { EMAIL } from '../data/site';
+
+const path = '/give/';
+---
+
+<BaseLayout
+  title="Give"
+  description="How to make a gift to Wildfire Foundation: mail a check payable to Wildfire Foundation, 2861 Rivertowne Parkway, Mount Pleasant, SC 29466."
+  breadcrumbs={[{ name: 'Give', path }]}
+>
+
+  <!-- Force header-light for light hero -->
+  <script>document.getElementById('site-header')?.classList.add('header-light');</script>
+
+  <PageHero
+    variant="light"
+    title='Give to<br/><em>Wildfire Foundation</em>'
+    subtitle="Thank you for wanting to support this work. Here's how to make a gift."
+  />
+
+  <section class="relative pb-24 md:pb-32 bg-white">
+    <div class="max-w-[1400px] mx-auto px-5 md:px-8">
+      <div class="grid md:grid-cols-2 gap-5 md:gap-6 max-w-4xl">
+
+        <div class="bg-warm-white rounded-2xl border border-sand/50 p-8 md:p-10">
+          <h2 class="font-display text-3xl text-charcoal mb-4">Give by check</h2>
+          <p class="text-base text-stone leading-relaxed mb-6">Make your check payable to <strong class="text-charcoal">Wildfire Foundation</strong> and mail it to:</p>
+          <address class="not-italic text-lg text-charcoal leading-relaxed">
+            Wildfire Foundation<br />
+            2861 Rivertowne Parkway<br />
+            Mount Pleasant, SC 29466
+          </address>
+        </div>
+
+        <div class="bg-warm-white rounded-2xl border border-sand/50 p-8 md:p-10 flex flex-col">
+          <h2 class="font-display text-3xl text-charcoal mb-4">Questions about giving?</h2>
+          <p class="text-base text-stone leading-relaxed mb-8 flex-1">
+            Email <a href={`mailto:${EMAIL}`} class="text-ember underline underline-offset-4 hover:text-charcoal">{EMAIL}</a> or send us a note. We'll help you give the way that works best for you.
+          </p>
+          <div>
+            <a href="/contact" class="group inline-flex items-center gap-3 px-7 py-3.5 rounded-full text-sm font-medium tracking-wide text-white bg-charcoal hover:bg-ember transition-colors duration-300">
+              Send us a note
+              <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+      </div>
+      <p class="mt-10 max-w-2xl text-sm text-stone leading-relaxed">Gifts go to Wildfire Foundation. Wildfire Leadership, LLC is a separate company.</p>
+    </div>
+  </section>
+
+</BaseLayout>
