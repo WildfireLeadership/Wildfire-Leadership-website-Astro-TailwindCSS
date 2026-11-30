@@ -131,7 +131,7 @@ const jsonLd = [
 >
   <div class="ig">
     <IgniteTop
-      program="Ignite Students"
+      program="Ignite Students K-12"
       links={[
         { href: '#make', label: 'What students make' },
         { href: '#igniters', label: '7 Igniters' },
@@ -145,7 +145,6 @@ const jsonLd = [
         <div class="aside l">
           <figure>
             <Img src={portraitBrenda} alt="Brenda's Mission Portrait over a coral reef: core values optimistic, empathetic, resourceful and nurturing, her ID, mission and vision, and the line Broken crayons still color" width={240} />
-            <figcaption>Brenda's Mission Portrait</figcaption>
           </figure>
         </div>
         <article class="sheet">
@@ -199,17 +198,15 @@ const jsonLd = [
       <section class="band on-paper split make" id="make" aria-labelledby="make-h" data-stage>
         <div>
           <h2 id="make-h" data-rise>What each student makes</h2>
-          <p class="lede" data-rise>A one-page Mission Portrait: their core values, a personal motto, their mission and their vision, set over an image they choose.</p>
+          <p class="lede" data-rise>A one-page Mission Portrait: their core values, a personal motto, their mission and vision, and a quote they choose, all set over an image they choose.</p>
           <p class="lede" data-rise>Then the 7 Igniters turn that page into a plan, one step at a time.</p>
           <figure class="side-fig" data-rise>
-            <Img src={framework} alt="How a Mission Portrait is laid out: core values, an ID or slogan, mission, vision and a passage or quote, shown on an example portrait" widths={[360, 540, 720]} sizes="(min-width: 980px) 340px, 100vw" kind="graphic" />
-            <figcaption>How a Mission Portrait is laid out (an adult's example)</figcaption>
+            <Img src={framework} alt="How a Mission Portrait is laid out: core values, an ID or slogan, mission, vision and a passage or quote, shown on an example portrait" widths={[360, 540, 720, 880]} sizes="(min-width: 980px) 440px, 100vw" kind="graphic" />
           </figure>
         </div>
         <div class="stack">
           <figure class="real" data-rise>
             <Img src={portraitSarah} alt="Sarah's finished Mission Portrait over a field of daisies: core values family oriented, authentic, loyal and passionate, her ID, mission and vision, and the line There is no courage without vulnerability" widths={[480, 720, 960, 1280]} sizes="(min-width: 980px) 44vw, calc(100vw - 48px)" alpha />
-            <figcaption>Sarah's Mission Portrait</figcaption>
           </figure>
         </div>
       </section>
@@ -231,11 +228,11 @@ const jsonLd = [
             </ol>
             <p class="eg">For example, asking a counselor to help set up a job shadow.</p>
           </div>
-          <p class="next-step" data-rise><a class="link" href={IGNITERS_SAMPLE} target="_blank" rel="noopener">See a sample student roadmap</a></p>
+          <p class="next-step" data-rise><a class="link" href={IGNITERS_SAMPLE} target="_blank" rel="noopener">View full-size roadmap</a></p>
         </div>
         <figure data-rise>
           <a href={IGNITERS_SAMPLE} target="_blank" rel="noopener"><Img src={sampleRoadmap} alt="A sample 7 Igniters roadmap for Maya Thompson, a fictional high school student: her values, vision and mission, her one, three and ten-year dreams, her commitments, assessment takeaways, priorities, her team, her next steps and the career paths she chose to explore" widths={[360, 540, 720, 960, 1280]} sizes="(min-width: 980px) 44vw, calc(100vw - 48px)" kind="graphic" /></a>
-          <figcaption>A sample student roadmap. Maya is a fictional student.</figcaption>
+          <figcaption>Example student roadmap, created for illustration.</figcaption>
         </figure>
       </section>
 
@@ -278,7 +275,7 @@ const jsonLd = [
         <form class="card" id="reply" data-rise data-school-form data-program="Ignite Students (K-12)" action="https://formsubmit.co/info@wildfireleadership.com" method="POST" aria-labelledby="reply-h">
           <h2 id="reply-h">Find the right starting point</h2>
           <p class="s">A 20-minute call, then a written quote.</p>
-          <p class="s" data-sent hidden><b>Thank you.</b> Your request reached us. We reply within 24 business hours.</p>
+          <p class="s" data-sent hidden><b>Thank you.</b> Your request reached us. We do our best to respond within 48 hours.</p>
           <input type="hidden" name="_subject" value="Ignite Students (K-12) inquiry" />
           <input type="hidden" name="_captcha" value="false" />
           <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
@@ -297,7 +294,7 @@ const jsonLd = [
             <label class="full">What are you considering? (optional)<input name="start" /></label>
           </div>
           <button class="btn" type="submit">Request a 20-minute call</button>
-          <p class="alt">Or email <a href="mailto:info@wildfireleadership.com">info@wildfireleadership.com</a>. We reply within 24 business hours.</p>
+          <p class="alt">Or email <a href="mailto:info@wildfireleadership.com">info@wildfireleadership.com</a>. We do our best to respond within 48 hours.</p>
         </form>
       </section>
     </main>

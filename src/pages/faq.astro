@@ -115,7 +115,7 @@ const groups: { id: string; label: string; title: string; faqs: Faq[] }[] = [
     faqs: [
       {
         q: 'How do I contact Wildfire Leadership?',
-        a: `Use the <a href="/contact">contact form</a>, email <a href="mailto:${EMAIL}">${EMAIL}</a>, or find us on Instagram at <a href="${INSTAGRAM_URL}">@wildfireleadership</a>. We respond within 24 business hours.`,
+        a: `Use the <a href="/contact">contact form</a>, email <a href="mailto:${EMAIL}">${EMAIL}</a>, or find us on Instagram at <a href="${INSTAGRAM_URL}">@wildfireleadership</a>. We do our best to respond within 48 hours.`,
       },
     ],
   },
@@ -164,7 +164,7 @@ const allFaqs = groups.flatMap((g) => g.faqs);
   <!-- ===== CTA CLOSER ===== -->
   <CallToAction
     title='Still have a<br/><em class="ember-gradient">question?</em>'
-    description="Ask us directly. We respond within 24 business hours."
+    description="Ask us directly. We do our best to respond within 48 hours."
     buttonText="Get in Touch"
     buttonHref="/contact"
   />
