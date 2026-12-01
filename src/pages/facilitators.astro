@@ -11,20 +11,20 @@ const jsonLd = {
   '@id': `${abs(path)}#course`,
   name: 'Wildfire Leadership Facilitator Certification',
   url: abs(path),
-  description: 'A 90-minute Wildfire Leadership training workshop to become certified as a facilitator and share the tools and frameworks with others. Certified facilitators join a network of more than 70.',
+  description: 'Wildfire Leadership training to become certified as a facilitator and share the tools and frameworks with others: two 90-minute sessions per track. Certified facilitators join a network of more than 70.',
   provider,
   educationalCredentialAwarded: 'Certified Wildfire Facilitator',
   hasPart: [
     course('Mission Portrait™ Certification', 'Guide individuals and groups through the Mission Portrait™ process.'),
     course('7 Igniters™ Certification', 'Coach individuals through stages that create a roadmap to live their Mission Portrait™ and accomplish their dreams.'),
-    course('Assessment Certification', 'Lead individuals and teams through Working Genius, DISC, 5 Levels of Leadership, Ideal Team Player, and 5 Dysfunctions.'),
+    course('Wildfire Assessment Certification', 'Lead individuals and teams through Working Genius, DISC, 5 Levels of Leadership, Ideal Team Player, and 5 Dysfunctions.'),
   ],
 };
 ---
 
 <BaseLayout
   title="Become a Certified Facilitator"
-  description="Become a certified Wildfire facilitator in a 90-minute training workshop: Mission Portrait™, 7 Igniters™, and Assessment certification."
+  description="Become a certified Wildfire facilitator: Mission Portrait™, 7 Igniters™, and Wildfire Assessment Certification. Each track is two 90-minute training sessions."
   breadcrumbs={[{ name: 'Certification', path }]}
   jsonLd={jsonLd}
 >
@@ -36,7 +36,7 @@ const jsonLd = {
   <PageHero
     variant="light"
     title='Become a Certified<br/><em>Wildfire Facilitator</em>'
-    subtitle="Certification trains you to lead Wildfire's tools yourself: the Mission Portrait™, the 7 Igniters™, and proven team assessments. Training is a 90-minute workshop."
+    subtitle="Certification trains you to lead Wildfire's tools yourself: the Mission Portrait™, the 7 Igniters™, and proven team assessments. Each track is two 90-minute training sessions."
   >
     <div class="reveal reveal-d3 flex flex-wrap gap-4 mt-10">
       <a href="/contact?interest=facilitator" class="group inline-flex items-center gap-3 px-7 py-3.5 rounded-full text-sm font-medium tracking-wide text-white bg-charcoal hover:bg-ember transition-colors duration-300">
@@ -64,7 +64,7 @@ const jsonLd = {
         {[
           { title: 'Mission Portrait™ Certification', desc: 'Guide individuals and groups through the Mission Portrait™ process.' },
           { title: '7 Igniters™ Certification', desc: 'Coach people through the seven stages that turn their Mission Portrait™ into a roadmap for their dreams.' },
-          { title: 'Assessment Certification', desc: 'Lead individuals and teams through Working Genius, DISC, 5 Levels of Leadership, Ideal Team Player, and 5 Dysfunctions.' },
+          { title: 'Wildfire Assessment Certification', desc: 'Lead individuals and teams through Working Genius, DISC, 5 Levels of Leadership, Ideal Team Player, and 5 Dysfunctions.' },
         ].map((t, i) => (
           <div class:list={["reveal bg-white rounded-2xl border border-sand/50 p-8 md:p-10", i > 0 && `reveal-d${i}`]}>
             <h3 class="font-display text-2xl md:text-3xl text-charcoal mb-4">{t.title}</h3>
@@ -89,7 +89,7 @@ const jsonLd = {
         {[
           { n: '01', title: 'Fill out a short form', desc: "Tell us which track you want and how many people you'd like certified." },
           { n: '02', title: 'Hear back from us', desc: "We'll reply with pricing and next steps." },
-          { n: '03', title: 'Get certified', desc: "Complete the 90-minute training workshop. Then you're ready to lead." },
+          { n: '03', title: 'Get certified', desc: "Complete two 90-minute training sessions for your track. Then you're ready to lead." },
         ].map((s, i) => (
           <li class:list={["reveal bg-warm-white rounded-2xl border border-sand/50 p-8 md:p-10", i > 0 && `reveal-d${i}`]}>
             <p class="font-display text-4xl text-ember/80 mb-4">{s.n}</p>

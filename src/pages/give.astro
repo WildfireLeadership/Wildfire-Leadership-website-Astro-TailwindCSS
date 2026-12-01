@@ -5,19 +5,23 @@
  * Foundation or mail a check payable to Wildfire Foundation. Wildfire Foundation, 2861 Rivertowne
  * Parkway, Mount Pleasant, SC 29466."
  *
- * No online giving link yet: none is in this repo. Add a "Give online" button here only with a URL
- * Bill confirms. Say nothing about tax deductibility until Bill confirms the wording.
+ * Online giving (1 December 2026): Bill sent the Wildfire Foundation giving link and the line under
+ * the title, word for word, in his email of 30 November 2026. Say nothing about tax deductibility
+ * until Bill confirms the wording.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import { EMAIL } from '../data/site';
+
+// Wildfire Foundation's Stripe giving page (Bill, 30 November 2026).
+const GIVE_ONLINE = 'https://donate.stripe.com/4gM4gyb5Y0pE8aq7M85EY00';
 
 const path = '/give/';
 ---
 
 <BaseLayout
   title="Give"
-  description="How to make a gift to Wildfire Foundation: mail a check payable to Wildfire Foundation, 2861 Rivertowne Parkway, Mount Pleasant, SC 29466."
+  description="Give to Wildfire Foundation online, or mail a check payable to Wildfire Foundation, 2861 Rivertowne Parkway, Mount Pleasant, SC 29466."
   breadcrumbs={[{ name: 'Give', path }]}
 >
 
@@ -27,12 +31,25 @@ const path = '/give/';
   <PageHero
     variant="light"
     title='Give to<br/><em>Wildfire Foundation</em>'
-    subtitle="Thank you for wanting to support this work. Here's how to make a gift."
+    subtitle="Your gift helps students, couples, and mission groups access Wildfire curriculum through scholarships and sponsorships."
   />
 
   <section class="relative pb-24 md:pb-32 bg-white">
     <div class="max-w-[1400px] mx-auto px-5 md:px-8">
       <div class="grid md:grid-cols-2 gap-5 md:gap-6 max-w-4xl">
+
+        <div class="bg-warm-white rounded-2xl border border-sand/50 p-8 md:p-10 flex flex-col">
+          <h2 class="font-display text-3xl text-charcoal mb-4">Give online</h2>
+          <p class="text-base text-stone leading-relaxed mb-8 flex-1">Give to <strong class="text-charcoal">Wildfire Foundation</strong> online. Payment is handled securely by Stripe.</p>
+          <div>
+            <a href={GIVE_ONLINE} target="_blank" rel="noopener" class="group inline-flex items-center gap-3 px-7 py-3.5 rounded-full text-sm font-medium tracking-wide text-white bg-charcoal hover:bg-ember transition-colors duration-300">
+              Give online
+              <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </a>
+          </div>
+        </div>
 
         <div class="bg-warm-white rounded-2xl border border-sand/50 p-8 md:p-10">
           <h2 class="font-display text-3xl text-charcoal mb-4">Give by check</h2>
@@ -44,23 +61,11 @@ const path = '/give/';
           </address>
         </div>
 
-        <div class="bg-warm-white rounded-2xl border border-sand/50 p-8 md:p-10 flex flex-col">
-          <h2 class="font-display text-3xl text-charcoal mb-4">Questions about giving?</h2>
-          <p class="text-base text-stone leading-relaxed mb-8 flex-1">
-            Email <a href={`mailto:${EMAIL}`} class="text-ember underline underline-offset-4 hover:text-charcoal">{EMAIL}</a> or send us a note. We'll help you give the way that works best for you.
-          </p>
-          <div>
-            <a href="/contact" class="group inline-flex items-center gap-3 px-7 py-3.5 rounded-full text-sm font-medium tracking-wide text-white bg-charcoal hover:bg-ember transition-colors duration-300">
-              Send us a note
-              <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-              </svg>
-            </a>
-          </div>
-        </div>
-
       </div>
-      <p class="mt-10 max-w-2xl text-sm text-stone leading-relaxed">Gifts go to Wildfire Foundation. Wildfire Leadership, LLC is a separate company.</p>
+      <p class="mt-10 max-w-2xl text-base text-stone leading-relaxed">
+        Questions about giving? Email <a href={`mailto:${EMAIL}`} class="text-ember underline underline-offset-4 hover:text-charcoal">{EMAIL}</a> or <a href="/contact" class="text-ember underline underline-offset-4 hover:text-charcoal">send us a note</a>.
+      </p>
+      <p class="mt-4 max-w-2xl text-sm text-stone leading-relaxed">Gifts go to Wildfire Foundation. Wildfire Leadership, LLC is a separate company.</p>
     </div>
   </section>
 
