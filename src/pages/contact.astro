@@ -38,11 +38,10 @@ import { abs, ids } from '../data/site';
           </p>
         </div>
 
-        <form action="https://formsubmit.co/info@wildfireleadership.com" method="POST" class="reveal reveal-d2 space-y-8">
+        <form action="/api/form" method="POST" class="reveal reveal-d2 space-y-8">
           <input id="form-subject" type="hidden" name="_subject" value="New inquiry from Wildfire Leadership website">
-          <input type="hidden" name="_captcha" value="false">
-          <input type="text" name="_honey" style="display:none">
-          <input type="hidden" name="_next" value="https://wildfireleadership.com/contact?sent=true">
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <input type="hidden" name="_next" value="/contact?sent=true">
 
           <!-- Interest radio group -->
           <fieldset id="interest-fieldset">

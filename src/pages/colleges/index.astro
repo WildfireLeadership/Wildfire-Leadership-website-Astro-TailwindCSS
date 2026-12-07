@@ -256,14 +256,13 @@ const jsonLd = [
             </details>
           ))}
         </div>
-        <form class="card" id="reply" data-rise data-school-form data-program="Ignite Higher Ed" action="https://formsubmit.co/info@wildfireleadership.com" method="POST" aria-labelledby="reply-h">
+        <form class="card" id="reply" data-rise data-school-form data-program="Ignite Higher Ed" action="/api/form" method="POST" aria-labelledby="reply-h">
           <h2 id="reply-h">Find the right starting point</h2>
           <p class="s">A 20-minute call, then a written quote.</p>
           <p class="s" data-sent hidden><b>Thank you.</b> Your request reached us. We do our best to respond within 48 hours.</p>
           <input type="hidden" name="_subject" value="Ignite Higher Ed inquiry" />
-          <input type="hidden" name="_captcha" value="false" />
           <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
-          <input type="hidden" name="_next" value="https://www.wildfireleadership.com/colleges/?sent=true#reply" />
+          <input type="hidden" name="_next" value="/colleges/?sent=true#reply" />
           <input type="hidden" name="interest" value="Ignite Higher Ed" />
           <div class="fields">
             <label>Your name<input name="name" autocomplete="name" required /></label>
