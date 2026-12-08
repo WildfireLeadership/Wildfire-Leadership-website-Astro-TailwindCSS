@@ -36,6 +36,8 @@ type Action = { href: string; text: string; label?: string; /** Same weight as t
 type Tool = {
   id: string;
   name: string;
+  /** The family's own marks: Mission Portrait™ and 7 Igniters™, as the menu writes them. */
+  tm?: boolean;
   line: string;
   /** A credit under the line. */
   by?: string;
@@ -55,13 +57,14 @@ const tools: Tool[] = [
   {
     id: 'mission-portrait',
     name: 'Mission Portrait',
+    tm: true,
     line: 'Your values, vision and mission on one page.',
     image: portraits,
     alt: 'Two printed Mission Portraits, one over a coral reef and one over a field of daisies',
     focus: '50% 50%',
     page: '/mission-portrait',
-    primary: { href: stripeLinks.missionPortrait.selfGuided, text: 'Start yours · $35', label: 'Start your Mission Portrait, $35' },
-    secondary: { href: 'https://missionportrait.wildfireleadership.com/gift', text: 'Give one', label: 'Give a Mission Portrait as a gift' },
+    primary: { href: stripeLinks.missionPortrait.selfGuided, text: 'Start yours · $35', label: 'Start yours: a Mission Portrait, $35' },
+    secondary: { href: 'https://missionportrait.wildfireleadership.com/gift', text: 'Give one', label: 'Give one: a Mission Portrait as a gift' },
     note: { href: '/mission-portrait#pricing', text: 'Or with a facilitator, $299' },
   },
   {
@@ -73,13 +76,14 @@ const tools: Tool[] = [
     alt: 'INVEST Marriage on three phones: a Mission Portrait, the Today screen with notes a couple wrote each other, and a communication style',
     focus: '50% 50%',
     page: `${INVEST_URL}/?${tag}`,
-    primary: { href: 'https://apps.apple.com/us/app/id6793780902', text: 'App Store', label: 'Get INVEST Marriage on the App Store' },
-    secondary: { href: 'https://play.google.com/store/apps/details?id=com.wildfireleadership.invest', text: 'Google Play', label: 'Get INVEST Marriage on Google Play', primary: true },
+    primary: { href: 'https://apps.apple.com/us/app/id6793780902', text: 'App Store', label: 'App Store: get INVEST Marriage' },
+    secondary: { href: 'https://play.google.com/store/apps/details?id=com.wildfireleadership.invest', text: 'Google Play', label: 'Google Play: get INVEST Marriage', primary: true },
     note: { href: `${INVEST_URL}/?${tag}`, text: 'Free to download. See how it works' },
   },
   {
     id: '7-igniters',
     name: '7 Igniters',
+    tm: true,
     line: 'A purpose and career roadmap for students.',
     image: roadmap,
     alt: 'A sample 7 Igniters roadmap: seven steps from Uncover Your Purpose to Unleash Potential, filled in for one student',
@@ -160,7 +164,7 @@ const jsonLd = {
 
             <div class="tool-text">
               <h2 class="font-display text-[1.75rem] md:text-[2.4rem] leading-[1.02] tracking-[-0.01em] text-charcoal">
-                <a href={t.page} {...ext(t.page)} class="tool-name">{t.name}</a>
+                <a href={t.page} {...ext(t.page)} class="tool-name">{t.name}{t.tm && <sup class="text-[0.35em] align-super ml-0.5 text-charcoal/60">™</sup>}</a>
               </h2>
               <p class="mt-1.5 md:mt-2 text-[15px] md:text-[17px] leading-snug text-charcoal">{t.line}</p>
               {t.by && <p class="mt-1 text-sm text-charcoal/70">{t.by}</p>}
