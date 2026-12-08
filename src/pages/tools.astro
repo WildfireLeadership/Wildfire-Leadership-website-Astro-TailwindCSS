@@ -1,0 +1,304 @@
+---
+/**
+ * /tools: every Wildfire tool on one page (Will, 2026-12-08: "absolutely amazing, world class, so
+ * easy and user friendly. Clean, clear, crisp"). The page from page 2 of the Strategic Session 1
+ * three-pager ("One page, every tool"): one row per tool, one line, a real picture, a clear action.
+ * Every finished portrait, email footer and the site menu points here.
+ *
+ * /everything is the wider family shelf (books, music, Ignite Academy); this page is only the five
+ * tools a person can start with.
+ *
+ * Who may link HERE: the Wildfire site menu and footer (never on /schools or /colleges), Wildfire,
+ * INVEST and Builder emails for adults. NOT the INVEST or Flip the Script apps (outside purchases on
+ * this page: App Store 3.1.1), and NOT any student or school page: this page names marriage and
+ * Scripture (Wildfire Sharing Plan, 2026-11-17).
+ *
+ * Every link below was already live on the site or its sister sites on 2026-12-08, except the
+ * Builder's /gift page, which ships with the gift branch (claude/gift-a-portrait in the Builder).
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Img from '../components/Img.astro';
+import { stripeLinks } from '../data/stripe';
+import { INVEST_URL, abs } from '../data/site';
+// Real renders and photos only: the two printed portraits (Brenda's and Sarah's), the INVEST and
+// Flip the Script App Store captures, the 7 Igniters sample roadmap (Maya Thompson, the app's own
+// fictional student), and Bill and Stephanie themselves.
+import portraits from '../assets/images/everything-portrait.jpg';
+import investApp from '../assets/images/everything-invest.jpg';
+import roadmap from '../assets/images/7-igniters-sample-roadmap.png';
+import flipApp from '../assets/images/everything-flip.jpg';
+import billAndStephanie from '../assets/images/bill-stephanie-together.jpg';
+
+// Tags as in invest-mobile docs/growth/share-links.md. Never personal data in a tag.
+const tag = 'utm_source=wildfire&utm_medium=link&utm_campaign=tools_page';
+
+type Action = { href: string; text: string; label?: string; /** Same weight as the first button (the two app stores). */ primary?: boolean };
+type Tool = {
+  id: string;
+  name: string;
+  line: string;
+  /** A credit under the line. */
+  by?: string;
+  image: ImageMetadata;
+  alt: string;
+  /** CSS object-position for the crop. */
+  focus: string;
+  /** Where the name and picture go: the tool's own page. */
+  page: string;
+  primary: Action;
+  secondary?: Action;
+  /** One small text link under the buttons. */
+  note?: Action;
+};
+
+const tools: Tool[] = [
+  {
+    id: 'mission-portrait',
+    name: 'Mission Portrait',
+    line: 'Your values, vision and mission on one page.',
+    image: portraits,
+    alt: 'Two printed Mission Portraits, one over a coral reef and one over a field of daisies',
+    focus: '50% 50%',
+    page: '/mission-portrait',
+    primary: { href: stripeLinks.missionPortrait.selfGuided, text: 'Start yours · $35', label: 'Start your Mission Portrait, $35' },
+    secondary: { href: 'https://missionportrait.wildfireleadership.com/gift', text: 'Give one', label: 'Give a Mission Portrait as a gift' },
+    note: { href: '/mission-portrait#pricing', text: 'Or with a facilitator, $299' },
+  },
+  {
+    id: 'invest-marriage',
+    name: 'INVEST Marriage',
+    line: 'Know who you are. Know who you married. Know what you are building together.',
+    by: 'By Bill and Stephanie',
+    image: investApp,
+    alt: 'INVEST Marriage on three phones: a Mission Portrait, the Today screen with notes a couple wrote each other, and a communication style',
+    focus: '50% 50%',
+    page: `${INVEST_URL}/?${tag}`,
+    primary: { href: 'https://apps.apple.com/us/app/id6793780902', text: 'App Store', label: 'Get INVEST Marriage on the App Store' },
+    secondary: { href: 'https://play.google.com/store/apps/details?id=com.wildfireleadership.invest', text: 'Google Play', label: 'Get INVEST Marriage on Google Play', primary: true },
+    note: { href: `${INVEST_URL}/?${tag}`, text: 'Free to download. See how it works' },
+  },
+  {
+    id: '7-igniters',
+    name: '7 Igniters',
+    line: 'A purpose and career roadmap for students.',
+    image: roadmap,
+    alt: 'A sample 7 Igniters roadmap: seven steps from Uncover Your Purpose to Unleash Potential, filled in for one student',
+    focus: '50% 0%',
+    page: '/7-igniters',
+    primary: { href: '/7-igniters', text: 'See the roadmap' },
+  },
+  {
+    id: 'flip-the-script',
+    name: 'Flip the Script',
+    line: 'The daily app to renew your thinking with Scripture.',
+    image: flipApp,
+    alt: 'Flip the Script on two phones: My Bible with the verse of the day, and a card for 2 Corinthians 12:9',
+    focus: '50% 50%',
+    page: `https://getflipthescript.com/app?${tag}`,
+    primary: { href: `https://getflipthescript.com/app?${tag}`, text: 'Get the free app' },
+  },
+  {
+    id: 'retreats-coaching',
+    name: 'Retreats & coaching',
+    line: 'In person with Bill and Stephanie.',
+    image: billAndStephanie,
+    alt: 'Bill and Stephanie Lammers',
+    focus: '50% 22%',
+    page: '/leadership-coaching',
+    primary: { href: '/contact', text: 'Talk with us' },
+    note: { href: '/leadership-coaching', text: 'About coaching' },
+  },
+];
+
+const external = (href: string) => href.startsWith('http');
+const ext = (href: string) => (external(href) ? { target: '_blank', rel: 'noopener' } : {});
+
+const jsonLd = {
+  '@type': 'ItemList',
+  name: 'Wildfire Leadership tools',
+  itemListElement: tools.map((t, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: t.name,
+    url: external(t.page) ? t.page.split('?')[0] : abs(t.page),
+  })),
+};
+---
+
+<BaseLayout
+  title="Our tools"
+  description="Every Wildfire tool on one page: the Mission Portrait, INVEST Marriage, the 7 Igniters, Flip the Script, and retreats and coaching with Bill and Stephanie Lammers."
+  breadcrumbs={[{ name: 'Our tools', path: '/tools/' }]}
+  jsonLd={jsonLd}
+>
+  <script>document.getElementById('site-header')?.classList.add('header-light');</script>
+
+  <section class="tools-page bg-white pt-28 md:pt-36 pb-20 md:pb-28">
+    <div class="max-w-[1400px] mx-auto px-5 md:px-8">
+      <header class="grid lg:grid-cols-[1fr_auto] lg:items-end gap-x-12 gap-y-3 mb-7 md:mb-10">
+        <h1 class="tools-rise font-display text-[2.6rem] md:text-[4.25rem] leading-[1] tracking-[-0.02em] text-charcoal">
+          Tools for every part of life
+        </h1>
+        <p class="tools-rise text-[17px] md:text-lg text-charcoal/80 leading-snug lg:max-w-[22rem] lg:pb-2" style="--d: 80ms">
+          From Bill and Stephanie Lammers. Pick the one that fits where you are.
+        </p>
+      </header>
+
+      <ol class="grid gap-3 md:gap-4" role="list">
+        {tools.map((t, i) => (
+          <li id={t.id} class="tool tools-rise scroll-mt-28" style={`--d: ${140 + i * 70}ms`}>
+            <a href={t.page} {...ext(t.page)} class="tool-pic" tabindex="-1" aria-hidden="true">
+              <Img
+                src={t.image}
+                alt=""
+                widths={[240, 360, 480, 720]}
+                sizes="(min-width: 1024px) 224px, (min-width: 768px) 200px, 112px"
+                class="w-full h-full object-cover"
+                style={`object-position: ${t.focus}`}
+              />
+            </a>
+
+            <div class="tool-text">
+              <h2 class="font-display text-[1.75rem] md:text-[2.4rem] leading-[1.02] tracking-[-0.01em] text-charcoal">
+                <a href={t.page} {...ext(t.page)} class="tool-name">{t.name}</a>
+              </h2>
+              <p class="mt-1.5 md:mt-2 text-[15px] md:text-[17px] leading-snug text-charcoal">{t.line}</p>
+              {t.by && <p class="mt-1 text-sm text-charcoal/70">{t.by}</p>}
+            </div>
+
+            <div class="tool-acts">
+              <div class="flex flex-wrap gap-2">
+                <a href={t.primary.href} {...ext(t.primary.href)} aria-label={t.primary.label} class="btn btn-primary">{t.primary.text}</a>
+                {t.secondary && (
+                  <a href={t.secondary.href} {...ext(t.secondary.href)} aria-label={t.secondary.label} class:list={['btn', t.secondary.primary ? 'btn-primary' : 'btn-quiet']}>{t.secondary.text}</a>
+                )}
+              </div>
+              {t.note && (
+                <a href={t.note.href} {...ext(t.note.href)} class="tool-note">{t.note.text}</a>
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      <p class="tools-rise mt-8 md:mt-10 text-[15px] md:text-base text-charcoal/80" style="--d: 520ms">
+        Not sure where to start? Most people begin with a Mission Portrait.
+        <a href="/contact" class="whitespace-nowrap text-charcoal underline decoration-ember/40 underline-offset-4 hover:decoration-ember">Ask us anything</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* One row per tool: picture, words, actions. A step in tone separates the rows, never a line. */
+  .tool {
+    display: grid;
+    grid-template-columns: 112px 1fr;
+    grid-template-areas:
+      'pic text'
+      'acts acts';
+    column-gap: 16px;
+    row-gap: 14px;
+    align-items: center;
+    padding: 12px;
+    border-radius: 20px;
+    background: var(--color-warm-white);
+    transition: background-color 300ms ease;
+  }
+  .tool:hover { background: var(--color-cream); }
+
+  .tool-pic {
+    grid-area: pic;
+    display: block;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    border-radius: 12px;
+    background: var(--color-sand);
+  }
+  .tool-pic :global(img) { transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1); }
+  .tool:hover .tool-pic :global(img) { transform: scale(1.04); }
+
+  .tool-text { grid-area: text; min-width: 0; }
+  .tool-acts { grid-area: acts; display: flex; flex-direction: column; gap: 8px; }
+
+  .tool-name { transition: color 200ms ease; }
+  .tool-name:hover { color: var(--color-ember); }
+  .tool-name:focus-visible { outline: 2px solid var(--color-ember); outline-offset: 3px; border-radius: 4px; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 0 20px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: background-color 200ms ease, color 200ms ease, transform 150ms ease;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn:focus-visible { outline: 2px solid var(--color-ember); outline-offset: 3px; }
+  .btn-primary { background: var(--color-ember); color: #fff; }
+  .btn-primary:hover { background: var(--color-charcoal); }
+  .btn-quiet { background: #fff; color: var(--color-charcoal); }
+  .btn-quiet:hover { background: var(--color-charcoal); color: #fff; }
+
+  .tool-note {
+    align-self: flex-start;
+    padding: 4px 0;
+    font-size: 14px;
+    color: rgb(26 26 23 / 0.75);
+    text-decoration: underline;
+    text-decoration-color: var(--color-stone-light);
+    text-underline-offset: 4px;
+    transition: color 200ms ease, text-decoration-color 200ms ease;
+  }
+  .tool-note:hover { color: var(--color-charcoal); text-decoration-color: var(--color-ember); }
+  .tool-note:focus-visible { outline: 2px solid var(--color-ember); outline-offset: 2px; border-radius: 4px; }
+
+  /* Phones: the buttons share the row's width so every tap target is wide. */
+  @media (max-width: 767px) {
+    .tool-acts .btn { flex: 1 1 0; }
+  }
+
+  /* Tablets: the actions sit under the words, beside the picture. */
+  @media (min-width: 768px) {
+    .tool {
+      grid-template-columns: 200px 1fr;
+      grid-template-areas:
+        'pic text'
+        'pic acts';
+      align-content: center;
+      column-gap: 28px;
+      row-gap: 14px;
+      padding: 12px 24px 12px 12px;
+      border-radius: 24px;
+    }
+    .tool-pic { aspect-ratio: 4 / 3; border-radius: 14px; }
+    .tool-text { align-self: end; }
+    .tool-acts { align-self: start; align-items: flex-start; }
+  }
+  /* Laptops and up: picture, words, actions in one row. */
+  @media (min-width: 1024px) {
+    .tool {
+      grid-template-columns: 224px 1fr 310px;
+      grid-template-areas: 'pic text acts';
+      column-gap: 44px;
+      padding-right: 32px;
+    }
+    .tool-text, .tool-acts { align-self: center; }
+  }
+
+  /* Entrance: each row rises in turn. Content is visible without script and with reduced motion. */
+  @media (prefers-reduced-motion: no-preference) {
+    .tools-rise {
+      animation: tools-rise 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+      animation-delay: var(--d, 0ms);
+    }
+    @keyframes tools-rise {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: none; }
+    }
+  }
+</style>

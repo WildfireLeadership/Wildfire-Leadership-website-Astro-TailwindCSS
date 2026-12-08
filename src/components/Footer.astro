@@ -70,6 +70,8 @@ const familyLinks = [
           <h3 class="text-[11px] uppercase tracking-[0.2em] text-stone mb-5 font-medium">Our Tools</h3>
           <ul class="space-y-3">
             {[
+              // /tools names marriage and Scripture, so it follows the family line: off on /schools and /colleges.
+              ...(family ? [{ href: "/tools", label: "All our tools" }] : []),
               { href: "/mission-portrait", label: "Mission Portrait™" },
               { href: "/7-igniters", label: "7 Igniters™" },
             ].map((link) => (
