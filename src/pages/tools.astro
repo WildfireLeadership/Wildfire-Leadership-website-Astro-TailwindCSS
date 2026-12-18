@@ -5,8 +5,10 @@
  * three-pager ("One page, every tool"): one row per tool, one line, a real picture, a clear action.
  * Every finished portrait, email footer and the site menu points here.
  *
- * /everything is the wider family shelf (books, music, Ignite Academy); this page is only the five
- * tools a person can start with.
+ * The six tools a person, couple or church can start with get a full row. Everything else from the
+ * family (schools, workshops, certification, books, Ignite Academy, music) is a small tile under
+ * "More from Wildfire" (Will, 2026-12-18: "it should show the apps echo everything"). /everything
+ * stays up as the same family on cards: sent emails link to it.
  *
  * Who may link HERE: the Wildfire site menu and footer (never on /schools or /colleges), Wildfire,
  * INVEST and Builder emails for adults. NOT the INVEST or Flip the Script apps (outside purchases on
@@ -27,7 +29,17 @@ import portraits from '../assets/images/everything-portrait.jpg';
 import investApp from '../assets/images/everything-invest.jpg';
 import roadmap from '../assets/images/7-igniters-sample-roadmap.png';
 import flipApp from '../assets/images/everything-flip.jpg';
+// Echo: two real Flip the Script screens already public on getflipthescript.com/echo (Seacoast's plan).
+import echoApp from '../assets/images/everything-echo.jpg';
 import billAndStephanie from '../assets/images/bill-stephanie-together.jpg';
+import students from '../assets/images/education-students.jpg';
+import workshop from '../assets/images/business-workshop-group.jpg';
+import marriageGroup from '../assets/images/faith-family-workshop.jpg';
+import facilitator from '../assets/images/workbook-closeup.jpg';
+import books from '../assets/images/everything-books.jpg';
+import igniteAcademy from '../assets/images/ignite-academy-mentor.jpg';
+import stephanie from '../assets/images/stephanie-lammers.jpg';
+import joePress from '../assets/images/joe-lammers-press.jpg';
 
 // Tags as in invest-mobile docs/growth/share-links.md. Never personal data in a tag.
 const tag = 'utm_source=wildfire&utm_medium=link&utm_campaign=tools_page';
@@ -81,17 +93,6 @@ const tools: Tool[] = [
     note: { href: `${INVEST_URL}/?${tag}`, text: 'Free to download. See how it works' },
   },
   {
-    id: '7-igniters',
-    name: '7 Igniters',
-    tm: true,
-    line: 'A purpose and career roadmap for students.',
-    image: roadmap,
-    alt: 'A sample 7 Igniters roadmap: seven steps from Uncover Your Purpose to Unleash Potential, filled in for one student',
-    focus: '50% 0%',
-    page: '/7-igniters',
-    primary: { href: '/7-igniters', text: 'See the roadmap' },
-  },
-  {
     id: 'flip-the-script',
     name: 'Flip the Script',
     line: 'The daily app to renew your thinking with Scripture.',
@@ -100,6 +101,29 @@ const tools: Tool[] = [
     focus: '50% 50%',
     page: `https://getflipthescript.com/app?${tag}`,
     primary: { href: `https://getflipthescript.com/app?${tag}`, text: 'Get the free app' },
+  },
+  {
+    id: 'echo',
+    name: 'Echo',
+    line: 'For churches. Sunday’s sermon becomes six days of devotionals, in the Flip the Script app.',
+    image: echoApp,
+    alt: 'Echo on two phones: a day of devotional reading, and Seacoast Church’s plan on the Today screen',
+    focus: '50% 50%',
+    page: `https://getflipthescript.com/echo?${tag}`,
+    primary: { href: `https://getflipthescript.com/echo?${tag}`, text: 'See Echo' },
+    note: { href: `https://getflipthescript.com/echo?${tag}`, text: 'From $49 a month for the whole church', label: 'Echo, from $49 a month for the whole church' },
+  },
+  {
+    id: '7-igniters',
+    name: '7 Igniters',
+    tm: true,
+    line: 'Seven stages that turn your mission into a plan.',
+    image: roadmap,
+    alt: 'A sample 7 Igniters roadmap: seven steps from Uncover Your Purpose to Unleash Potential, filled in for one student',
+    focus: '50% 0%',
+    page: '/7-igniters',
+    primary: { href: '/7-igniters', text: 'See how it works', label: 'See how it works: the 7 Igniters' },
+    note: { href: '/7-igniters#pricing', text: '$35, or $299 with a facilitator', label: '7 Igniters prices: $35, or $299 with a facilitator' },
   },
   {
     id: 'retreats-coaching',
@@ -112,6 +136,18 @@ const tools: Tool[] = [
     primary: { href: '/contact', text: 'Talk with us' },
     note: { href: '/leadership-coaching', text: 'About coaching' },
   },
+];
+
+type More = { name: string; line: string; href: string; image: ImageMetadata; focus: string };
+const more: More[] = [
+  { name: 'Schools and colleges', line: 'Ignite Students and Ignite Higher Ed.', href: '/education', image: students, focus: '50% 50%' },
+  { name: 'Workshops', line: 'For teams, churches and families.', href: '/workshops', image: workshop, focus: '50% 50%' },
+  { name: 'INVEST for groups', line: 'The marriage study for your church.', href: `${INVEST_URL}/?${tag}#churches`, image: marriageGroup, focus: '50% 50%' },
+  { name: 'Get certified', line: 'Lead our tools where you are.', href: '/facilitators', image: facilitator, focus: '50% 50%' },
+  { name: 'Books and journals', line: 'By Bill and by Stephanie.', href: '/resources', image: books, focus: '50% 50%' },
+  { name: 'Stephanie Lammers', line: 'Speaking, writing and coaching.', href: 'https://stephanielammers.com', image: stephanie, focus: '50% 25%' },
+  { name: 'Ignite Academy', line: 'Our nonprofit for young people.', href: 'https://theigniteacademy.org', image: igniteAcademy, focus: '50% 30%' },
+  { name: 'Joe Lammers', line: 'Music. Muddy Water is out now.', href: 'https://joelammers.com', image: joePress, focus: '50% 30%' },
 ];
 
 const external = (href: string) => href.startsWith('http');
@@ -131,7 +167,7 @@ const jsonLd = {
 
 <BaseLayout
   title="Our tools"
-  description="Every Wildfire tool on one page: the Mission Portrait, INVEST Marriage, the 7 Igniters, Flip the Script, and retreats and coaching with Bill and Stephanie Lammers."
+  description="Everything Wildfire offers on one page: the Mission Portrait, INVEST Marriage, Flip the Script, Echo for churches, the 7 Igniters, workshops, coaching and more from Bill and Stephanie Lammers."
   breadcrumbs={[{ name: 'Our tools', path: '/tools/' }]}
   jsonLd={jsonLd}
 >
@@ -178,7 +214,7 @@ const jsonLd = {
                 )}
               </div>
               {t.note && (
-                <a href={t.note.href} {...ext(t.note.href)} class="tool-note">{t.note.text}</a>
+                <a href={t.note.href} {...ext(t.note.href)} aria-label={t.note.label} class="tool-note">{t.note.text}</a>
               )}
             </div>
           </li>
@@ -187,8 +223,30 @@ const jsonLd = {
 
       <p class="tools-rise mt-8 md:mt-10 text-[15px] md:text-base text-charcoal/80" style="--d: 520ms">
         Not sure where to start? Most people begin with a Mission Portrait.
-        <a href="/contact" class="whitespace-nowrap text-charcoal underline decoration-ember/40 underline-offset-4 hover:decoration-ember">Ask us anything</a>
+        <a href="/contact" class="inline-block py-1 whitespace-nowrap text-charcoal underline decoration-ember/40 underline-offset-4 hover:decoration-ember">Ask us anything</a>
       </p>
+
+      <h2 class="mt-16 md:mt-24 font-display text-[2rem] md:text-[3rem] leading-[1.02] tracking-[-0.01em] text-charcoal">More from Wildfire</h2>
+      <ul class="mt-6 md:mt-8 grid grid-cols-2 lg:grid-cols-4 gap-x-4 md:gap-x-5 gap-y-8 md:gap-y-10" role="list">
+        {more.map((m) => (
+          <li>
+            <a href={m.href} {...ext(m.href)} class="more">
+              <span class="more-pic">
+                <Img
+                  src={m.image}
+                  alt=""
+                  widths={[240, 360, 480, 720]}
+                  sizes="(min-width: 1024px) 320px, 46vw"
+                  class="w-full h-full object-cover"
+                  style={`object-position: ${m.focus}`}
+                />
+              </span>
+              <span class="more-name block mt-3 font-display text-[1.35rem] md:text-[1.6rem] leading-[1.1] text-charcoal">{m.name}</span>
+              <span class="block mt-1 text-[15px] md:text-base leading-snug text-charcoal/80">{m.line}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 </BaseLayout>
@@ -260,6 +318,14 @@ const jsonLd = {
   }
   .tool-note:hover { color: var(--color-charcoal); text-decoration-color: var(--color-ember); }
   .tool-note:focus-visible { outline: 2px solid var(--color-ember); outline-offset: 2px; border-radius: 4px; }
+
+  .more { display: block; border-radius: 14px; }
+  .more:focus-visible { outline: 2px solid var(--color-ember); outline-offset: 4px; }
+  .more-pic { display: block; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 14px; background: var(--color-sand); }
+  .more-pic :global(img) { transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1); }
+  .more:hover .more-pic :global(img) { transform: scale(1.04); }
+  .more-name { transition: color 200ms ease; }
+  .more:hover .more-name { color: var(--color-ember); }
 
   /* Phones: the buttons share the row's width so every tap target is wide. */
   @media (max-width: 767px) {

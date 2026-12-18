@@ -22,6 +22,9 @@ import Img from '../components/Img.astro';
 import investApp from '../assets/images/everything-invest.jpg';
 import portraits from '../assets/images/everything-portrait.jpg';
 import ftsApp from '../assets/images/everything-flip.jpg';
+import echoApp from '../assets/images/everything-echo.jpg';
+import roadmap from '../assets/images/7-igniters-sample-roadmap.png';
+import marriageGroup from '../assets/images/faith-family-workshop.jpg';
 import joePress from '../assets/images/joe-lammers-press.jpg';
 import workshop from '../assets/images/business-workshop-group.jpg';
 import students from '../assets/images/education-students.jpg';
@@ -40,6 +43,8 @@ type Card = {
   alt: string;
   /** 'cover' fills the box (photos); 'contain' sits on the paper (renders, covers, logos). */
   fit: 'cover' | 'contain';
+  /** Keep the top of the picture when the box crops it. */
+  top?: boolean;
 };
 
 const cards: Card[] = [
@@ -71,15 +76,31 @@ const cards: Card[] = [
     fit: 'cover',
   },
   {
-    label: 'Music',
-    title: 'Joe Lammers',
-    line: 'Muddy Water, the new single, and Songs for Freedom & Joy, the record Joe is making now.',
-    links: [
-      { href: 'https://joelammers.lnk.to/muddywaters', text: 'Listen to Muddy Water' },
-      { href: 'https://joelammers.com', text: 'Songs for Freedom & Joy' },
-    ],
-    image: joePress,
-    alt: 'Joe Lammers singing, in black and white',
+    label: 'For your church',
+    title: 'Echo',
+    line: 'Sunday’s sermon becomes six days of devotionals your whole church reads together, in the Flip the Script app.',
+    links: [{ href: `https://getflipthescript.com/echo${tag}`, text: 'See Echo' }],
+    image: echoApp,
+    alt: 'Echo on two phones: a day of devotional reading, and Seacoast Church’s plan on the Today screen',
+    fit: 'cover',
+  },
+  {
+    label: 'For your next step',
+    title: 'The 7 Igniters',
+    line: 'Seven stages that turn your mission into a plan.',
+    links: [{ href: '/7-igniters', text: 'See how it works' }],
+    image: roadmap,
+    alt: 'A sample 7 Igniters roadmap, filled in for one student',
+    fit: 'cover',
+    top: true,
+  },
+  {
+    label: 'For your small group',
+    title: 'INVEST Marriage for groups',
+    line: 'The marriage study by Bill and Stephanie, for a church or small group.',
+    links: [{ href: `https://invest.wildfireleadership.com/${tag}#churches`, text: 'See it for groups' }],
+    image: marriageGroup,
+    alt: 'A table group talking together at a Wildfire workshop',
     fit: 'cover',
   },
   {
@@ -113,6 +134,15 @@ const cards: Card[] = [
     fit: 'cover',
   },
   {
+    label: 'Speaking',
+    title: 'Stephanie Lammers',
+    line: 'Stephanie’s speaking, writing and coaching.',
+    links: [{ href: 'https://stephanielammers.com', text: 'Visit Stephanie’s site' }],
+    image: stephanie,
+    alt: 'Stephanie Lammers',
+    fit: 'cover',
+  },
+  {
     label: 'In communities',
     title: 'Ignite Academy',
     line: 'A nonprofit bringing mentoring and purpose programs to young people.',
@@ -122,12 +152,15 @@ const cards: Card[] = [
     fit: 'cover',
   },
   {
-    label: 'Speaking',
-    title: 'Stephanie Lammers',
-    line: 'Stephanie’s speaking, writing and coaching.',
-    links: [{ href: 'https://stephanielammers.com', text: 'Visit Stephanie’s site' }],
-    image: stephanie,
-    alt: 'Stephanie Lammers',
+    label: 'Music',
+    title: 'Joe Lammers',
+    line: 'Muddy Water, the new single, and Songs for Freedom & Joy, the record Joe is making now.',
+    links: [
+      { href: 'https://joelammers.lnk.to/muddywaters', text: 'Listen to Muddy Water' },
+      { href: 'https://joelammers.com', text: 'Songs for Freedom & Joy' },
+    ],
+    image: joePress,
+    alt: 'Joe Lammers singing, in black and white',
     fit: 'cover',
   },
 ];
@@ -137,7 +170,7 @@ const external = (href: string) => href.startsWith('http');
 
 <BaseLayout
   title="Everything from Wildfire"
-  description="Every app, tool, book and song from Bill and Stephanie Lammers and the Wildfire family, in one place: INVEST Marriage, the Mission Portrait, Flip the Script, Joe Lammers’ music, workshops, and more."
+  description="Every app, tool, book and song from Bill and Stephanie Lammers and the Wildfire family, in one place: INVEST Marriage, the Mission Portrait, Flip the Script, Echo for churches, the 7 Igniters, Joe Lammers’ music, workshops, and more."
   breadcrumbs={[{ name: 'Everything', path: '/everything/' }]}
 >
   <script>document.getElementById('site-header')?.classList.add('header-light');</script>
@@ -160,7 +193,7 @@ const external = (href: string) => href.startsWith('http');
                 widths={[360, 540, 720]}
                 sizes="(min-width: 1024px) 420px, (min-width: 640px) 46vw, 92vw"
                 kind={card.fit === 'contain' ? 'graphic' : 'photo'}
-                class={card.fit === 'contain' ? 'max-h-full w-auto object-contain' : 'w-full h-full object-cover'}
+                class={card.fit === 'contain' ? 'max-h-full w-auto object-contain' : `w-full h-full object-cover ${card.top ? 'object-top' : ''}`}
               />
             </div>
             <div class="p-7 flex flex-col flex-1">
