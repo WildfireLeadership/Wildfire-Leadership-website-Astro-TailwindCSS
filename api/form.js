@@ -76,8 +76,8 @@ const PITCH = new RegExp(
   [
     'backlinks?', 'guest post(s|ing)?', 'link building', 'domain authority', 'google rankings?',
     '(first|1st|top) page of google', 'rank(ing)?s? (higher |better )?(on|in) google',
-    '(website|web|more|increase|boost) traffic', 'traffic to your (web ?)?site',
-    '(our|affordable|professional|offer|provide) (seo|web ?site design|web design|web development|digital marketing)',
+    '(website|web|increase|boost) traffic', 'traffic to your (web ?)?site',
+    '(affordable|professional|offer|provide) (seo|web ?site design|web design|web development|digital marketing)',
     'seo (services?|packages?|experts?|audit)', 'redesign your (web ?)?site', 'explainer videos?',
     'crypto(currency)?', 'bitcoin', 'forex', 'online casino', 'casino (bonus|games?)', 'sports betting',
     'viagra', 'cialis', 'merchant cash advance', 'business (loans?|funding) (up to|of|from|approved)',

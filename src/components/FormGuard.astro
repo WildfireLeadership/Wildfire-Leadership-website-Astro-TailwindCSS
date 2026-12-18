@@ -16,7 +16,8 @@
       if (!button) return;
       button.disabled = on;
       button.style.opacity = on ? '0.6' : '';
-      button.toggleAttribute('aria-busy', on);
+      if (on) button.setAttribute('aria-busy', 'true');
+      else button.removeAttribute('aria-busy');
     };
     const stamp = document.createElement('input');
     stamp.type = 'hidden';
