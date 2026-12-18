@@ -11,12 +11,26 @@
 //   _subject  the email's subject line
 //   _next     where to send the visitor afterwards (a page on this site)
 //   _honey    a hidden trap field; people never fill it, bots usually do
+//   _t        a short-lived signed stamp (below)
+//
+// Spam (Tiffany, 2026-12-17: 13 junk inquiries in a week, all past the trap field):
+//  1. The stamp. src/components/FormGuard.astro asks GET /api/form for one when a person first
+//     touches or types in the form. A post with no stamp, or one made in under two seconds, is
+//     almost always a bot posting straight here. It is not thrown away: the visitor gets a page
+//     with their answers kept and one Send button, so someone with scripts off still gets through.
+//  2. The words. A message that reads like junk (links, sales pitches, random letters) is still
+//     delivered, with "[Possible spam]" at the front of the subject, so the inbox can file it and
+//     a real inquiry is never lost.
+
+import { createHmac, timingSafeEqual } from 'node:crypto';
 
 const FROM = 'Wildfire Leadership website <no-reply@invest.wildfireleadership.com>';
 const TO = process.env.FORM_TO || 'info@wildfireleadership.com';
 const SITE_HOSTS = new Set(['wildfireleadership.com', 'www.wildfireleadership.com']);
 const MAX_BYTES = 40_000;
 const MAX_FIELD = 5_000;
+const STAMP_MIN_MS = 2_000;
+const STAMP_MAX_MS = 24 * 60 * 60 * 1000;
 
 const escape = (s) =>
   s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -44,16 +58,78 @@ const safeNext = (value, fallback) => {
   return fallback;
 };
 
+// The stamp: when it was made, signed with a key only the server has (made from the Resend key, so
+// there is no extra setting to keep).
+const sign = (at) => createHmac('sha256', `${process.env.RESEND_API_KEY}:form-stamp`).update(at).digest('hex').slice(0, 32);
+
+const makeStamp = (now = Date.now()) => `${now}.${sign(String(now))}`;
+
+const stampOk = (value, now = Date.now()) => {
+  const m = /^(\d{13})\.([0-9a-f]{32})$/.exec(value);
+  if (!m || !timingSafeEqual(Buffer.from(m[2]), Buffer.from(sign(m[1])))) return false;
+  const age = now - Number(m[1]);
+  return age >= STAMP_MIN_MS && age <= STAMP_MAX_MS;
+};
+
+// Reads like junk? Only ever used to mark the subject line, never to refuse.
+const PITCH =
+  /\b(seo|backlinks?|guest post(s|ing)?|link building|domain authority|(first|1st) page of google|rank(ing)?s? (higher )?(on|in) google|web(site)? traffic|web ?site (re)?design (service|compan|agenc)\w*|lead generation|explainer videos?|crypto(currency)?|bitcoin|forex|casino|betting|viagra|cialis|business (loans?|funding)|merchant cash advance)\b/i;
+const scrambled = (word) =>
+  /^[A-Za-z]{10,}$/.test(word) &&
+  /[a-z]/.test(word) &&
+  ((word.slice(1).match(/[A-Z]/g) || []).length >= 5 || /[a-z][A-Z]{2,}[a-z]/.test(word));
+
+export const looksLikeSpam = (get) => {
+  const name = get('name');
+  const message = get('message');
+  const links = (message.match(/https?:\/\/|www\./gi) || []).length;
+  return (
+    links >= 2 ||
+    /<a\s|\[url/i.test(message) ||
+    /https?:|www\./i.test(name) ||
+    PITCH.test(message) ||
+    scrambled(name) ||
+    (message !== '' && !/\s/.test(message) && scrambled(message))
+  );
+};
+
+const page = (title, body, status) =>
+  new Response(
+    `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>${title}</title><style>body{font:17px/1.6 system-ui,sans-serif;max-width:34rem;margin:15vh auto;padding:0 1.5rem;color:#2b2622}a{color:#c2410c}h1{font-size:1.6rem}button{font:600 17px system-ui,sans-serif;color:#fff;background:#2b2622;border:0;border-radius:999px;padding:.9rem 2rem;cursor:pointer}</style></head>
+<body>${body}</body></html>`,
+    { status, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } }
+  );
+
+// No good stamp: the same answers, one button. Nothing the visitor wrote is lost.
+const confirmPage = (data) => {
+  const kept = [...data.entries()]
+    .filter(([k, v]) => k !== '_t' && typeof v === 'string' && v)
+    .map(([k, v]) => `<input type="hidden" name="${escape(k)}" value="${escape(v.slice(0, MAX_FIELD))}">`)
+    .join('');
+  return page(
+    'One more step',
+    `<h1>One more step</h1><p>Press Send and your message is on its way to us.</p>
+<form action="/api/form" method="POST">${kept}<input type="hidden" name="_t" value="${makeStamp()}"><button type="submit">Send my message</button></form>`,
+    200
+  );
+};
+
+// A stamp for FormGuard.astro.
+export function GET() {
+  if (!process.env.RESEND_API_KEY) return new Response(null, { status: 503 });
+  return new Response(makeStamp(), { headers: { 'Content-Type': 'text/plain', 'Cache-Control': 'no-store' } });
+}
+
 const redirect = (to) => new Response(null, { status: 303, headers: { Location: to } });
 
 const failPage = () =>
-  new Response(
-    `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Message not sent</title><style>body{font:17px/1.6 system-ui,sans-serif;max-width:34rem;margin:15vh auto;padding:0 1.5rem;color:#2b2622}a{color:#c2410c}</style></head>
-<body><h1 style="font-size:1.6rem">Sorry, your message didn't go through.</h1>
+  page(
+    'Message not sent',
+    `<h1>Sorry, your message didn't go through.</h1>
 <p>Please email us at <a href="mailto:info@wildfireleadership.com">info@wildfireleadership.com</a> and we'll get back to you within 48 hours.</p>
-<p><a href="javascript:history.back()">Go back to the form</a></p></body></html>`,
-    { status: 502, headers: { 'Content-Type': 'text/html; charset=utf-8' } }
+<p><a href="javascript:history.back()">Go back to the form</a></p>`,
+    502
   );
 
 export async function POST(request) {
@@ -80,9 +156,21 @@ export async function POST(request) {
   }
   if (fields.length === 0) return redirect(next);
 
+  const key = process.env.RESEND_API_KEY;
+  if (!key) {
+    console.error('form: RESEND_API_KEY is not set');
+    return failPage();
+  }
+  if (!stampOk(get('_t'))) {
+    // Counted in the logs (never what was written), so we can see how much this stops.
+    console.warn('form: no stamp, asked to press Send');
+    return confirmPage(data);
+  }
+
   const email = get('email');
   const replyTo = /^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(email) ? email : undefined;
-  const subject = (get('_subject') || 'New inquiry from the Wildfire Leadership website').slice(0, 200);
+  const about = (get('_subject') || 'New inquiry from the Wildfire Leadership website').slice(0, 200);
+  const subject = looksLikeSpam(get) ? `[Possible spam] ${about}` : about;
 
   const text = fields.map(([k, v]) => `${k}: ${v}`).join('\n\n');
   const html = `<table cellpadding="8" style="border-collapse:collapse;font:15px/1.5 system-ui,sans-serif">${fields
@@ -91,12 +179,6 @@ export async function POST(request) {
         `<tr><td style="vertical-align:top;color:#6b6259;white-space:nowrap"><b>${escape(k)}</b></td><td>${escape(v).replace(/\n/g, '<br>')}</td></tr>`
     )
     .join('')}</table>`;
-
-  const key = process.env.RESEND_API_KEY;
-  if (!key) {
-    console.error('form: RESEND_API_KEY is not set');
-    return failPage();
-  }
 
   try {
     const res = await fetch('https://api.resend.com/emails', {
