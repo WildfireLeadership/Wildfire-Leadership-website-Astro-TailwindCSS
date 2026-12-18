@@ -34,7 +34,7 @@ import echoApp from '../assets/images/everything-echo.jpg';
 import billAndStephanie from '../assets/images/bill-stephanie-together.jpg';
 import students from '../assets/images/education-students.jpg';
 import workshop from '../assets/images/business-workshop-group.jpg';
-import marriageGroup from '../assets/images/faith-family-workshop.jpg';
+import marriageGroup from '../assets/images/faith-workshop.jpg';
 import facilitator from '../assets/images/workbook-closeup.jpg';
 import books from '../assets/images/everything-books.jpg';
 import igniteAcademy from '../assets/images/ignite-academy-mentor.jpg';
@@ -126,15 +126,16 @@ const tools: Tool[] = [
     note: { href: '/7-igniters#pricing', text: '$35, or $299 with a facilitator', label: '7 Igniters prices: $35, or $299 with a facilitator' },
   },
   {
-    id: 'retreats-coaching',
-    name: 'Retreats & coaching',
-    line: 'In person with Bill and Stephanie.',
+    id: 'coaching-retreats',
+    name: 'Coaching & retreats',
+    // No retreat dates yet (INVEST site, 2026-12-18): say planned, never scheduled or in person.
+    line: 'Coaching with Bill and Stephanie. Marriage retreats are being planned.',
     image: billAndStephanie,
     alt: 'Bill and Stephanie Lammers',
     focus: '50% 22%',
     page: '/leadership-coaching',
     primary: { href: '/contact', text: 'Talk with us' },
-    note: { href: '/leadership-coaching', text: 'About coaching' },
+    note: { href: `${INVEST_URL}/?${tag}#join`, text: 'Tell me when retreats are set' },
   },
 ];
 
@@ -142,7 +143,7 @@ type More = { name: string; line: string; href: string; image: ImageMetadata; fo
 const more: More[] = [
   { name: 'Schools and colleges', line: 'Ignite Students and Ignite Higher Ed.', href: '/education', image: students, focus: '50% 50%' },
   { name: 'Workshops', line: 'For teams, churches and families.', href: '/workshops', image: workshop, focus: '50% 50%' },
-  { name: 'INVEST for groups', line: 'The marriage study for your church.', href: `${INVEST_URL}/?${tag}#churches`, image: marriageGroup, focus: '50% 50%' },
+  { name: 'INVEST for groups', line: 'The marriage study for your church.', href: `${INVEST_URL}/small-groups/?${tag}`, image: marriageGroup, focus: '50% 50%' },
   { name: 'Get certified', line: 'Lead our tools where you are.', href: '/facilitators', image: facilitator, focus: '50% 50%' },
   { name: 'Books and journals', line: 'By Bill and by Stephanie.', href: '/resources', image: books, focus: '50% 50%' },
   { name: 'Stephanie Lammers', line: 'Speaking, writing and coaching.', href: 'https://stephanielammers.com', image: stephanie, focus: '50% 25%' },
@@ -367,8 +368,8 @@ const jsonLd = {
       animation-delay: var(--d, 0ms);
     }
     @keyframes tools-rise {
-      from { opacity: 0; transform: translateY(18px); }
-      to { opacity: 1; transform: none; }
+      from { transform: translateY(18px); }
+      to { transform: none; }
     }
   }
 </style>

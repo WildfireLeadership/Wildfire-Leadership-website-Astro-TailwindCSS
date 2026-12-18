@@ -24,7 +24,7 @@ import portraits from '../assets/images/everything-portrait.jpg';
 import ftsApp from '../assets/images/everything-flip.jpg';
 import echoApp from '../assets/images/everything-echo.jpg';
 import roadmap from '../assets/images/7-igniters-sample-roadmap.png';
-import marriageGroup from '../assets/images/faith-family-workshop.jpg';
+import marriageGroup from '../assets/images/faith-workshop.jpg';
 import joePress from '../assets/images/joe-lammers-press.jpg';
 import workshop from '../assets/images/business-workshop-group.jpg';
 import students from '../assets/images/education-students.jpg';
@@ -98,9 +98,9 @@ const cards: Card[] = [
     label: 'For your small group',
     title: 'INVEST Marriage for groups',
     line: 'The marriage study by Bill and Stephanie, for a church or small group.',
-    links: [{ href: `https://invest.wildfireleadership.com/${tag}#churches`, text: 'See it for groups' }],
+    links: [{ href: `https://invest.wildfireleadership.com/small-groups/${tag}`, text: 'See it for groups' }],
     image: marriageGroup,
-    alt: 'A table group talking together at a Wildfire workshop',
+    alt: 'A man and a woman laughing together over their workbook pages at a Wildfire workshop',
     fit: 'cover',
   },
   {
@@ -185,7 +185,7 @@ const external = (href: string) => href.startsWith('http');
     <div class="max-w-[1400px] mx-auto px-5 md:px-8">
       <ul class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6" role="list">
         {cards.map((card) => (
-          <li class="reveal group bg-white rounded-2xl border border-sand/50 overflow-hidden flex flex-col">
+          <li class="group bg-white rounded-2xl border border-sand/50 overflow-hidden flex flex-col">
             <div class={`aspect-[4/3] overflow-hidden ${card.fit === 'contain' ? 'bg-warm-white flex items-center justify-center p-6' : ''}`}>
               <Img
                 src={card.image}
