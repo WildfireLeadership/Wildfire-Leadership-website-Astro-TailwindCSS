@@ -72,8 +72,18 @@ const stampOk = (value, now = Date.now()) => {
 };
 
 // Reads like junk? Only ever used to mark the subject line, never to refuse.
-const PITCH =
-  /\b(seo|backlinks?|guest post(s|ing)?|link building|domain authority|(first|1st) page of google|rank(ing)?s? (higher )?(on|in) google|web(site)? traffic|web ?site (re)?design (service|compan|agenc)\w*|lead generation|explainer videos?|crypto(currency)?|bitcoin|forex|casino|betting|viagra|cialis|business (loans?|funding)|merchant cash advance)\b/i;
+const PITCH = new RegExp(
+  [
+    'backlinks?', 'guest post(s|ing)?', 'link building', 'domain authority', 'google rankings?',
+    '(first|1st|top) page of google', 'rank(ing)?s? (higher |better )?(on|in) google',
+    '(website|web|more|increase|boost) traffic', 'traffic to your (web ?)?site',
+    '(our|affordable|professional|offer|provide) (seo|web ?site design|web design|web development|digital marketing)',
+    'seo (services?|packages?|experts?|audit)', 'redesign your (web ?)?site', 'explainer videos?',
+    'crypto(currency)?', 'bitcoin', 'forex', 'online casino', 'casino (bonus|games?)', 'sports betting',
+    'viagra', 'cialis', 'merchant cash advance', 'business (loans?|funding) (up to|of|from|approved)',
+  ].map((p) => `\\b${p}\\b`).join('|'),
+  'i'
+);
 const scrambled = (word) =>
   /^[A-Za-z]{10,}$/.test(word) &&
   /[a-z]/.test(word) &&
@@ -81,8 +91,9 @@ const scrambled = (word) =>
 
 export const looksLikeSpam = (get) => {
   const name = get('name');
-  const message = get('message');
-  const links = (message.match(/https?:\/\/|www\./gi) || []).length;
+  // Contact's message, and the Schools and Colleges forms' "What are you considering?"
+  const message = [get('message'), get('start')].filter(Boolean).join(' ');
+  const links = (message.match(/https?:\/\/\S+|\bwww\.\S+/gi) || []).length;
   return (
     links >= 2 ||
     /<a\s|\[url/i.test(message) ||
@@ -101,7 +112,8 @@ const page = (title, body, status) =>
     { status, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } }
   );
 
-// No good stamp: the same answers, one button. Nothing the visitor wrote is lost.
+// No good stamp: the same answers, one button. Nothing the visitor wrote is lost. Its stamp is
+// already old enough, so pressing Send straight away works.
 const confirmPage = (data) => {
   const kept = [...data.entries()]
     .filter(([k, v]) => k !== '_t' && typeof v === 'string' && v)
@@ -110,7 +122,7 @@ const confirmPage = (data) => {
   return page(
     'One more step',
     `<h1>One more step</h1><p>Press Send and your message is on its way to us.</p>
-<form action="/api/form" method="POST">${kept}<input type="hidden" name="_t" value="${makeStamp()}"><button type="submit">Send my message</button></form>`,
+<form action="/api/form" method="POST">${kept}<input type="hidden" name="_t" value="${makeStamp(Date.now() - STAMP_MIN_MS)}"><button type="submit">Send my message</button></form>`,
     200
   );
 };
