@@ -1,0 +1,90 @@
+---
+/**
+ * /pricing: every price with its own buy button, on one short page (Tiffany, 2026-12-07: "a simple
+ * pricing resource with direct purchase links that I can send to potential customers").
+ *
+ * Only prices already public on this site or the INVEST site, and only payment links that exist
+ * (src/data/stripe.ts). Not here, on purpose: Ignite prices (Bill, 2026-11-26: none on the public
+ * site), certification prices (Bill has more than one), and the 7 Igniters toolkit (not for sale yet).
+ * The menus don't link to it: it is for sending.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { stripeLinks } from '../data/stripe';
+
+type Option = { name: string; line: string; price: string; per?: string; href: string; button: string };
+type Tool = { id: string; title: string; line: string; more: { href: string; text: string }; options: Option[] };
+
+const tools: Tool[] = [
+  {
+    id: 'mission-portrait',
+    title: 'Mission Portrait™',
+    line: 'Your values, vision, and mission on one page you can frame.',
+    more: { href: '/mission-portrait', text: 'What it is and how it works' },
+    options: [
+      { name: 'Make your own', line: 'Online, at your own pace, in about an hour. Your link comes by email.', price: '$35', href: stripeLinks.missionPortrait.selfGuided, button: 'Buy now' },
+      { name: 'Give one as a gift', line: 'A gift link you can send or print. They make their own.', price: '$35', href: 'https://missionportrait.wildfireleadership.com/gift', button: 'Give one' },
+      { name: 'With a Certified Facilitator', line: 'A 60-minute virtual session, all materials included.', price: '$299', per: 'per session', href: stripeLinks.missionPortrait.facilitated, button: 'Book and pay' },
+    ],
+  },
+  {
+    id: '7-igniters',
+    title: '7 Igniters™',
+    line: 'Seven stages that turn your mission into a plan.',
+    more: { href: '/7-igniters', text: 'What it is and how it works' },
+    options: [
+      { name: 'On your own', line: 'A PDF workbook with goal-setting and action planning tools.', price: '$35', href: stripeLinks.sevenIgniters.selfGuided, button: 'Buy now' },
+      { name: 'With a Certified Facilitator', line: 'A 60-minute virtual session, all materials included.', price: '$299', per: 'per session', href: stripeLinks.sevenIgniters.facilitated, button: 'Book and pay' },
+    ],
+  },
+  {
+    id: 'invest-marriage',
+    title: 'INVEST Marriage for groups',
+    line: 'The marriage study by Bill and Stephanie Lammers, for a church or small group.',
+    more: { href: 'https://invest.wildfireleadership.com/', text: 'About INVEST Marriage' },
+    options: [
+      { name: 'Digital', line: 'The digital workbook and facilitator videos for your group.', price: '$39', per: 'per couple', href: stripeLinks.investGroupDigital, button: 'Buy now' },
+    ],
+  },
+];
+---
+
+<BaseLayout title="Pricing" description="Prices and purchase links for the Mission Portrait, the 7 Igniters, and INVEST Marriage for groups." noindex>
+  <script>document.getElementById('site-header')?.classList.add('header-light');</script>
+
+  <section class="bg-warm-white pt-28 md:pt-36 pb-20 md:pb-28">
+    <div class="max-w-3xl mx-auto px-5 md:px-8">
+      <h1 class="font-display text-4xl md:text-6xl text-charcoal leading-[1.05]">Pricing</h1>
+      <p class="mt-4 text-lg text-charcoal/80">Pick one and pay online.</p>
+
+      {tools.map((tool) => (
+        <section class="mt-12 md:mt-14 scroll-mt-28" id={tool.id} aria-labelledby={`${tool.id}-title`}>
+          <h2 id={`${tool.id}-title`} class="font-display text-3xl text-charcoal">{tool.title}</h2>
+          <p class="mt-2 text-base text-charcoal/80">
+            {tool.line} <a href={tool.more.href} class="underline underline-offset-4 hover:text-ember">{tool.more.text}</a>
+          </p>
+          <ul class="mt-5 bg-white rounded-2xl border border-sand divide-y divide-sand">
+            {tool.options.map((o) => (
+              <li class="p-5 md:p-6 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
+                <div class="flex-1">
+                  <h3 class="text-lg font-semibold text-charcoal">{o.name}</h3>
+                  <p class="mt-1 text-base text-charcoal/80">{o.line}</p>
+                </div>
+                <div class="flex items-center justify-between sm:justify-end gap-5">
+                  <p class="font-display text-3xl text-charcoal sm:text-right">
+                    {o.price}
+                    {o.per && <span class="block font-sans text-sm text-stone">{o.per}</span>}
+                  </p>
+                  <a href={o.href} aria-label={`${o.button}: ${tool.title}, ${o.name}, ${o.price}`} class="inline-flex justify-center min-w-[9rem] px-6 py-3.5 rounded-full bg-charcoal text-white text-base font-medium hover:bg-ember transition-colors">{o.button}</a>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+
+      <p class="mt-12 text-base text-charcoal/80">
+        Coaching, workshops, schools, or facilitator certification? <a href="/contact" class="underline underline-offset-4 hover:text-ember">Tell us what you need</a> and we'll send you the details.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

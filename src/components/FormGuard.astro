@@ -1,0 +1,69 @@
+---
+/**
+ * Keeps bots out of the site's forms (Contact, Schools, Colleges). When a person first touches or
+ * types in a form, it asks /api/form for a signed stamp and sends it along. If anything here
+ * fails, the form still posts, and /api/form shows one "Send my message" page instead.
+ * See api/form.js.
+ */
+---
+
+<script>
+  const MIN_MS = 2300; // a little over the server's two seconds
+
+  document.querySelectorAll<HTMLFormElement>('form[action="/api/form"]').forEach((form) => {
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+    const waiting = (on: boolean) => {
+      if (!button) return;
+      button.disabled = on;
+      button.style.opacity = on ? '0.6' : '';
+      if (on) button.setAttribute('aria-busy', 'true');
+      else button.removeAttribute('aria-busy');
+    };
+    const stamp = document.createElement('input');
+    stamp.type = 'hidden';
+    stamp.name = '_t';
+    form.append(stamp);
+
+    let asked: Promise<void> | null = null;
+    let at = 0;
+    const ask = () => {
+      if (asked) return;
+      const stop = new AbortController(); // AbortSignal.timeout needs Safari 16
+      const timer = setTimeout(() => stop.abort(), 4000);
+      asked = fetch('/api/form', { cache: 'no-store', signal: stop.signal })
+        .then(async (res) => {
+          if (!res.ok) return;
+          stamp.value = await res.text();
+          at = Date.now();
+        })
+        .catch(() => {
+          asked = null;
+        })
+        .finally(() => clearTimeout(timer));
+    };
+
+    for (const type of ['pointerdown', 'keydown'] as const) {
+      form.addEventListener(type, (e) => e.isTrusted && ask(), { passive: true });
+    }
+
+    let ready = false;
+    form.addEventListener('submit', async (e) => {
+      if (ready || !asked) return;
+      // Someone quick (autofill, then Send): wait for the stamp, and until it is old enough.
+      if (stamp.value && Date.now() - at >= MIN_MS) return;
+      e.preventDefault();
+      waiting(true);
+      await asked;
+      if (stamp.value) await new Promise((r) => setTimeout(r, Math.max(0, MIN_MS - (Date.now() - at))));
+      waiting(false);
+      ready = true;
+      form.submit(); // the subject line was already set by the page's own submit listener
+    });
+
+    // Back on the form after sending: ready to go again.
+    window.addEventListener('pageshow', () => {
+      ready = false;
+      waiting(false);
+    });
+  });
+</script>
