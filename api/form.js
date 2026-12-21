@@ -6,6 +6,7 @@
 // Vercel settings (Project, Settings, Environment Variables):
 //   RESEND_API_KEY  required. A Resend key that can send from invest.wildfireleadership.com.
 //   FORM_TO         optional. Where submissions go. Default info@wildfireleadership.com.
+//   EQUIP_HOMES_CC  optional. Who else gets a copy of Equip Homes sign-ups (addresses, commas between).
 //
 // Hidden fields the forms use (the same names formsubmit used):
 //   _subject  the email's subject line
@@ -26,6 +27,12 @@ import { createHmac, timingSafeEqual } from 'node:crypto';
 
 const FROM = 'Wildfire Leadership website <no-reply@invest.wildfireleadership.com>';
 const TO = process.env.FORM_TO || 'info@wildfireleadership.com';
+const isEmail = (s) => /^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(s);
+// Copies are chosen here by which page was filled in, never by anything the visitor can send.
+const copiesFor = (next) =>
+  /^\/equip-homes(?:[/?#]|$)/.test(next)
+    ? (process.env.EQUIP_HOMES_CC || '').split(',').map((s) => s.trim()).filter(isEmail)
+    : [];
 const SITE_HOSTS = new Set(['wildfireleadership.com', 'www.wildfireleadership.com']);
 const MAX_BYTES = 40_000;
 const MAX_FIELD = 5_000;
@@ -180,7 +187,8 @@ export async function POST(request) {
   }
 
   const email = get('email');
-  const replyTo = /^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(email) ? email : undefined;
+  const replyTo = isEmail(email) ? email : undefined;
+  const cc = copiesFor(next);
   const about = (get('_subject') || 'New inquiry from the Wildfire Leadership website').slice(0, 200);
   const subject = looksLikeSpam(get) ? `[Possible spam] ${about}` : about;
 
@@ -196,7 +204,7 @@ export async function POST(request) {
     const res = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ from: FROM, to: [TO], reply_to: replyTo, subject, text, html }),
+      body: JSON.stringify({ from: FROM, to: [TO], cc: cc.length ? cc : undefined, reply_to: replyTo, subject, text, html }),
       signal: AbortSignal.timeout(10_000),
     });
     if (!res.ok) {
