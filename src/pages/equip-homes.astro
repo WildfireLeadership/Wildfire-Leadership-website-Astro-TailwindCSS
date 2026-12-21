@@ -1,7 +1,8 @@
 ---
 /**
  * The Equip Homes sign-up page. Stephanie's scan code opens this at her gatherings, so it is made
- * for a phone in a full room: one screen of welcome, then the form.
+ * for a phone in a full room: one screen of welcome, then the form. The picture is a quilt of
+ * twelve houses, one for each week, with Stephanie in the middle (src/lib/house-quilt.js).
  *
  * The form posts to /api/form (emails info@wildfireleadership.com), like every form on this site.
  * After sending, the same page shows the thank-you with the Ignite Your Year planner.
@@ -10,7 +11,8 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FormGuard from '../components/FormGuard.astro';
 import Img from '../components/Img.astro';
-import stephanie from '../assets/images/stephanie-lammers.jpg';
+import stephanie from '../assets/images/stephanie-lammers-square.jpg';
+import { houseBlock, BLOCK_COUNT } from '../lib/house-quilt.js';
 
 const seasons = ['Single', 'Married, no kids', 'Kids at home', 'Kids are grown', 'Grandma'];
 ---
@@ -23,16 +25,24 @@ const seasons = ['Single', 'Married, no kids', 'Kids at home', 'Kids are grown',
   noindex
   siteHeader={false}
 >
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Young+Serif&display=swap" />
   <div class="eh">
-    <div class="photo">
-      <Img src={stephanie} alt="Stephanie Lammers" widths={[480, 720, 960, 1200]} sizes="(min-width: 960px) 44vw, 100vw" priority />
+    <div class="hang">
+      <div class="quilt">
+        {Array.from({ length: BLOCK_COUNT }, (_, i) => (
+          <div class="patch" style={`--i:${i}`} set:html={houseBlock(i)} />
+        ))}
+        <div class="her">
+          <Img src={stephanie} alt="Stephanie Lammers smiling" widths={[240, 360, 540, 700]} sizes="(min-width: 960px) 22vw, 46vw" priority />
+        </div>
+      </div>
     </div>
 
     <div class="side">
       <div id="ask">
         <p class="name">Equip Homes <span>with Stephanie Lammers</span></p>
-        <h1>One simple rhythm a week, for a home your family loves coming back to.</h1>
-        <p class="lead">Add your name and Stephanie will share what is coming for women in every season.</p>
+        <h1>Make home, one rhythm at a time.</h1>
+        <p class="lead">One small thing a week that becomes part of how your family lives. For women in every season.</p>
 
         <form action="/api/form" method="POST" id="eh-form">
           <input type="hidden" name="_subject" value="Equip Homes sign-up">
@@ -65,9 +75,8 @@ const seasons = ['Single', 'Married, no kids', 'Kids at home', 'Kids are grown',
             <input type="checkbox" name="wants_first_moms_group" value="Yes, save me a spot">
             <span class="box" aria-hidden="true"></span>
             <span class="words">
-              <strong>I'm a mom and I'd love a spot in the first group</strong>
-              <span>12 Tuesday nights starting February 2, 7:30 to 8:30 pm Eastern, live on video with Stephanie.</span>
-              <span>$49 for all 12 weeks. Nothing to pay today.</span>
+              <strong>I'm a mom, save me a spot in the first group</strong>
+              <span>12 Tuesday nights on video with Stephanie, starting February 2, 7:30 to 8:30 pm Eastern. $49 total, nothing to pay today.</span>
             </span>
           </label>
 
@@ -84,7 +93,7 @@ const seasons = ['Single', 'Married, no kids', 'Kids at home', 'Kids are grown',
       <div id="thanks" hidden>
         <p class="name">Equip Homes <span>with Stephanie Lammers</span></p>
         <h1 tabindex="-1">You're on the list!</h1>
-        <p class="lead">Stephanie will be in touch soon. If you asked for a spot in the first moms group, you will hear from her in January.</p>
+        <p class="lead">Stephanie will be in touch soon. Moms who asked for a spot will hear from her in January.</p>
         <div class="gift">
           <h2>A gift to start your new year</h2>
           <p>Ignite Your Year walks you through looking back on 2026 and choosing what matters most for 2027. Set aside 30 to 45 minutes.</p>
@@ -120,65 +129,98 @@ const seasons = ['Single', 'Married, no kids', 'Kids at home', 'Kids are grown',
 
 <style>
   .eh {
-    --green: #0b5b3b;
-    --line: #d8d2c6;
-    --quiet: #5f5a50;
-    background: #fbf9f5;
+    --green: #0f6a45;
+    --deep: #0a4a30;
+    --quiet: #4d554e;
+    --edge: #8b958b;
+    --ring: color-mix(in srgb, var(--green) 40%, transparent);
+    background: #fff;
+    color: #1d2b22;
+    font-family: Figtree, ui-sans-serif, system-ui, sans-serif;
   }
-  .photo { height: 46vw; max-height: 320px; overflow: hidden; }
-  .photo :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 33%; }
-  .side { padding: 1.5rem 1.25rem 3rem; max-width: 35rem; margin: 0 auto; }
 
-  .name { color: var(--green); font-weight: 600; font-size: 1rem; }
+  /* The quilt: a four by four grid. Twelve houses go round the edge, Stephanie fills the middle. */
+  .quilt {
+    display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(4, 1fr);
+    gap: 1.5%; aspect-ratio: 1; padding: 1.5%;
+    background: var(--green);
+  }
+  .quilt :global(svg), .quilt :global(img) { display: block; width: 100%; height: 100%; }
+  .her { grid-area: 2 / 2 / 4 / 4; overflow: hidden; }
+  .her :global(img) { object-fit: cover; }
+  .patch { min-width: 0; }
+
+  /* On the thank-you, the lights come on in all twelve homes. */
+  .quilt :global(.win) { fill: #f8e6b0; }
+  .sent .quilt :global(.win) { animation: light 0.7s ease both; animation-delay: calc(700ms + var(--i) * 130ms); }
+  @keyframes light { from { fill: #5b6a78; } 60% { fill: #fff3b8; } to { fill: #ffd75a; } }
+
+  /* Thank-you on a phone: a smaller quilt, so the gift button shows without hunting for it. */
+  @media (max-width: 959px) {
+    .sent .hang { background: var(--green); }
+    .sent .quilt { width: min(62vw, 260px); margin: 0 auto; }
+  }
+
+  .side { padding: 1.6rem 1.35rem 3.25rem; max-width: 34rem; margin: 0 auto; }
+  .name { color: var(--green); font-weight: 600; font-size: 1.0625rem; }
   .name span { color: var(--quiet); font-weight: 400; }
-  h1 { font-family: var(--font-display); font-size: 2.05rem; line-height: 1.12; margin-top: 0.6rem; text-wrap: balance; outline: none; }
-  .lead { margin-top: 0.75rem; font-size: 1.0625rem; line-height: 1.5; color: var(--quiet); }
+  h1, h2 { font-family: 'Young Serif', Georgia, serif; font-weight: 400; text-wrap: balance; }
+  h1 { font-size: clamp(2.1rem, 9.6vw, 2.6rem); line-height: 1.08; letter-spacing: -0.015em; margin-top: 0.5rem; outline: none; }
+  .lead { margin-top: 0.8rem; font-size: 1.125rem; line-height: 1.5; }
 
-  form { margin-top: 1.5rem; display: grid; gap: 1.15rem; }
-  .field label, legend { display: block; font-weight: 600; font-size: 1rem; margin-bottom: 0.4rem; }
+  form { margin-top: 1.75rem; display: grid; gap: 1.3rem; }
+  .field label, legend { display: block; font-weight: 600; font-size: 1.0625rem; margin-bottom: 0.45rem; }
   .field label span { font-weight: 400; color: var(--quiet); }
   .field input, textarea {
-    width: 100%; font-size: 1.0625rem; padding: 0.8rem 0.9rem; background: #fff;
-    border: 1px solid #a49d8f; border-radius: 10px;
+    width: 100%; font-size: 1.125rem; padding: 0.85rem 0.9rem; background: #fff;
+    border: 1.5px solid var(--edge); border-radius: 4px;
   }
   textarea { resize: vertical; display: block; }
-  .field input:focus-visible, textarea:focus-visible { outline: 3px solid color-mix(in srgb, var(--green) 35%, transparent); border-color: var(--green); }
+  .field input:focus-visible, textarea:focus-visible { outline: 3px solid var(--ring); border-color: var(--green); }
 
-  .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.55rem; }
   .chip { position: relative; cursor: pointer; }
   .chip input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
-  .chip span { display: block; padding: 0.7rem 0.95rem; border: 1px solid #a49d8f; border-radius: 10px; background: #fff; font-size: 1rem; line-height: 1.2; }
-  .chip input:checked + span { background: var(--green); border-color: var(--green); color: #fff; }
-  .chip input:focus-visible + span { outline: 3px solid color-mix(in srgb, var(--green) 45%, transparent); outline-offset: 2px; }
+  .chip span { display: block; padding: 0.75rem 1rem; background: #d5e6d6; border-radius: 4px; font-size: 1.0625rem; line-height: 1.2; transition: background 0.15s; }
+  .chip:hover span { background: #c3dac5; }
+  .chip input:checked + span { background: var(--green); color: #fff; }
+  .chip input:focus-visible + span { outline: 3px solid var(--ring); outline-offset: 2px; }
 
-  .group { position: relative; display: flex; gap: 0.85rem; padding: 1rem; border: 1.5px solid var(--green); border-radius: 12px; background: #fff; cursor: pointer; }
-  .group input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
-  .group .box { flex: none; width: 1.6rem; height: 1.6rem; border: 2px solid var(--green); border-radius: 6px; background: #fff; }
+  /* The invitation, as a patch of butter cloth with its running stitch. */
+  .group { position: relative; display: flex; gap: 0.95rem; margin: 0.35rem 0; padding: 1.35rem 1.25rem; background: #f8e6b0; border-radius: 4px; cursor: pointer; }
+  .group::before { content: ''; position: absolute; inset: 7px; border: 2px dashed #fffdf8; border-radius: 2px; pointer-events: none; }
+  .group input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; z-index: 1; }
+  .group .box { flex: none; width: 1.75rem; height: 1.75rem; border: 2px solid var(--deep); border-radius: 4px; background: #fff; }
   .group input:checked ~ .box {
     background: var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.5l3 3 6-7'/%3E%3C/svg%3E") center / 85% no-repeat;
   }
-  .group:has(input:checked) { background: #eaf3ee; }
-  .group:has(input:focus-visible) { outline: 3px solid color-mix(in srgb, var(--green) 45%, transparent); outline-offset: 2px; }
-  .words { display: grid; gap: 0.3rem; line-height: 1.4; }
-  .words span { color: #45413a; }
+  .group:has(input:focus-visible) { outline: 3px solid var(--ring); outline-offset: 2px; }
+  .words { display: grid; gap: 0.35rem; line-height: 1.42; font-size: 1.0625rem; }
+  .words strong { font-weight: 600; font-size: 1.125rem; line-height: 1.3; }
 
   button, .go {
     display: block; width: 100%; text-align: center; background: var(--green); color: #fff;
-    font-weight: 600; font-size: 1.125rem; padding: 1rem; border-radius: 12px; cursor: pointer;
+    font-weight: 600; font-size: 1.1875rem; padding: 1.05rem; border-radius: 4px; cursor: pointer;
+    transition: background 0.15s, transform 0.1s;
   }
-  button:hover, .go:hover { background: #08472e; }
-  button:focus-visible, .go:focus-visible { outline: 3px solid color-mix(in srgb, var(--green) 45%, transparent); outline-offset: 3px; }
-  .small { font-size: 0.9375rem; color: var(--quiet); text-align: center; margin-top: -0.35rem; }
+  button:hover, .go:hover { background: var(--deep); }
+  button:active, .go:active { transform: scale(0.985); }
+  button:focus-visible, .go:focus-visible { outline: 3px solid var(--ring); outline-offset: 3px; }
+  .small { font-size: 1rem; line-height: 1.45; color: var(--quiet); text-align: center; text-wrap: balance; margin-top: -0.35rem; }
 
-  .gift { margin-top: 1.75rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
-  .gift h2 { font-family: var(--font-display); font-size: 1.6rem; line-height: 1.15; }
-  .gift p { margin: 0.5rem 0 1.15rem; line-height: 1.5; color: var(--quiet); }
+  .gift { margin-top: 1.75rem; padding: 1.5rem 1.35rem; background: #f8e6b0; border-radius: 4px; }
+  .gift h2 { font-size: 1.6rem; line-height: 1.15; }
+  .gift p { margin: 0.6rem 0 1.2rem; font-size: 1.0625rem; line-height: 1.5; }
 
   @media (min-width: 960px) {
-    .eh { display: grid; grid-template-columns: 44fr 56fr; }
-    .photo { height: 100vh; max-height: none; position: sticky; top: 0; }
-    .photo :global(img) { object-position: 55% 50%; }
-    .side { padding: 4rem 3rem; width: 100%; }
-    h1 { font-size: 2.75rem; }
+    .eh { display: grid; grid-template-columns: 1fr 1fr; gap: 5vw; padding: 0 4vw; }
+    .hang { position: sticky; top: 0; height: 100vh; display: grid; place-items: center; }
+    .quilt { width: min(100%, 100vh - 5rem); }
+    .side { padding: 4.5rem 0; width: 100%; max-width: 33rem; margin: 0; }
+    h1 { font-size: 3.4rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sent .quilt :global(.win) { animation: none; }
+    .sent .quilt :global(.win) { fill: #ffd75a; }
   }
 </style>
