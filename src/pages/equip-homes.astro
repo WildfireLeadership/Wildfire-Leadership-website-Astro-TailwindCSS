@@ -1,0 +1,184 @@
+---
+/**
+ * The Equip Homes sign-up page. Stephanie's scan code opens this at her gatherings, so it is made
+ * for a phone in a full room: one screen of welcome, then the form.
+ *
+ * The form posts to /api/form (emails info@wildfireleadership.com), like every form on this site.
+ * After sending, the same page shows the thank-you with the Ignite Your Year planner.
+ * No payment here: paying to hold a spot is a separate page.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FormGuard from '../components/FormGuard.astro';
+import Img from '../components/Img.astro';
+import stephanie from '../assets/images/stephanie-lammers.jpg';
+
+const seasons = ['Single', 'Married, no kids', 'Kids at home', 'Kids are grown', 'Grandma'];
+---
+
+<BaseLayout
+  title="Equip Homes"
+  fullTitle="Equip Homes with Stephanie Lammers"
+  description="Simple weekly rhythms for your life and your home, with Stephanie Lammers. Add your name to hear first."
+  ogImage="/images/stephanie-lammers.jpg"
+  noindex
+  siteHeader={false}
+>
+  <div class="eh">
+    <div class="photo">
+      <Img src={stephanie} alt="Stephanie Lammers" widths={[480, 720, 960, 1200]} sizes="(min-width: 960px) 44vw, 100vw" priority />
+    </div>
+
+    <div class="side">
+      <div id="ask">
+        <p class="name">Equip Homes <span>with Stephanie Lammers</span></p>
+        <h1>One simple rhythm a week, for a home your family loves coming back to.</h1>
+        <p class="lead">Add your name and Stephanie will share what is coming for women in every season.</p>
+
+        <form action="/api/form" method="POST" id="eh-form">
+          <input type="hidden" name="_subject" value="Equip Homes sign-up">
+          <input type="hidden" name="_next" value="/equip-homes?sent=true">
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <div class="field">
+            <label for="eh-name">Your name</label>
+            <input id="eh-name" name="name" type="text" autocomplete="name" required maxlength="120">
+          </div>
+          <div class="field">
+            <label for="eh-email">Email</label>
+            <input id="eh-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="200">
+          </div>
+          <div class="field">
+            <label for="eh-phone">Cell phone <span>(optional)</span></label>
+            <input id="eh-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="40">
+          </div>
+
+          <fieldset>
+            <legend>Your season of life</legend>
+            <div class="chips">
+              {seasons.map((s) => (
+                <label class="chip"><input type="radio" name="season_of_life" value={s} required><span>{s}</span></label>
+              ))}
+            </div>
+          </fieldset>
+
+          <label class="group">
+            <input type="checkbox" name="wants_first_moms_group" value="Yes, save me a spot">
+            <span class="box" aria-hidden="true"></span>
+            <span class="words">
+              <strong>I'm a mom and I'd love a spot in the first group</strong>
+              <span>12 Tuesday nights starting February 2, 7:30 to 8:30 pm Eastern, live on video with Stephanie.</span>
+              <span>$49 for all 12 weeks. Nothing to pay today.</span>
+            </span>
+          </label>
+
+          <div class="field">
+            <label for="eh-help">What would help your home most right now? <span>(optional)</span></label>
+            <textarea id="eh-help" name="what_would_help_most" rows="2" maxlength="1000"></textarea>
+          </div>
+
+          <button type="submit">Add my name</button>
+          <p class="small">We will use this to share Equip Homes and other Wildfire tools for your family.</p>
+        </form>
+      </div>
+
+      <div id="thanks" hidden>
+        <p class="name">Equip Homes <span>with Stephanie Lammers</span></p>
+        <h1 tabindex="-1">You're on the list!</h1>
+        <p class="lead">Stephanie will be in touch soon. If you asked for a spot in the first moms group, you will hear from her in January.</p>
+        <div class="gift">
+          <h2>A gift to start your new year</h2>
+          <p>Ignite Your Year walks you through looking back on 2026 and choosing what matters most for 2027. Set aside 30 to 45 minutes.</p>
+          <a class="go" href="/ignite-your-year">Open Ignite Your Year</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<FormGuard />
+
+<script>
+  if (new URLSearchParams(location.search).get('sent') === 'true') {
+    document.getElementById('ask')!.hidden = true;
+    const thanks = document.getElementById('thanks')!;
+    thanks.hidden = false;
+    document.querySelector('.eh')!.classList.add('sent');
+    thanks.querySelector<HTMLElement>('h1')!.focus({ preventScroll: true });
+    // A fresh scan or refresh should bring back the form.
+    history.replaceState(null, '', '/equip-homes');
+  }
+
+  // The name in the subject line, so the inbox reads as a list of women.
+  const form = document.getElementById('eh-form') as HTMLFormElement;
+  form.addEventListener('submit', () => {
+    const name = (form.elements.namedItem('name') as HTMLInputElement).value.trim();
+    const first = (form.elements.namedItem('wants_first_moms_group') as HTMLInputElement).checked;
+    (form.elements.namedItem('_subject') as HTMLInputElement).value =
+      `Equip Homes sign-up${first ? ' (first group)' : ''}: ${name}`;
+  });
+</script>
+
+<style>
+  .eh {
+    --green: #0b5b3b;
+    --line: #d8d2c6;
+    --quiet: #5f5a50;
+    background: #fbf9f5;
+  }
+  .photo { height: 46vw; max-height: 320px; overflow: hidden; }
+  .photo :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 33%; }
+  .side { padding: 1.5rem 1.25rem 3rem; max-width: 35rem; margin: 0 auto; }
+
+  .name { color: var(--green); font-weight: 600; font-size: 1rem; }
+  .name span { color: var(--quiet); font-weight: 400; }
+  h1 { font-family: var(--font-display); font-size: 2.05rem; line-height: 1.12; margin-top: 0.6rem; text-wrap: balance; outline: none; }
+  .lead { margin-top: 0.75rem; font-size: 1.0625rem; line-height: 1.5; color: var(--quiet); }
+
+  form { margin-top: 1.5rem; display: grid; gap: 1.15rem; }
+  .field label, legend { display: block; font-weight: 600; font-size: 1rem; margin-bottom: 0.4rem; }
+  .field label span { font-weight: 400; color: var(--quiet); }
+  .field input, textarea {
+    width: 100%; font-size: 1.0625rem; padding: 0.8rem 0.9rem; background: #fff;
+    border: 1px solid #a49d8f; border-radius: 10px;
+  }
+  textarea { resize: vertical; display: block; }
+  .field input:focus-visible, textarea:focus-visible { outline: 3px solid color-mix(in srgb, var(--green) 35%, transparent); border-color: var(--green); }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .chip { position: relative; cursor: pointer; }
+  .chip input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .chip span { display: block; padding: 0.7rem 0.95rem; border: 1px solid #a49d8f; border-radius: 10px; background: #fff; font-size: 1rem; line-height: 1.2; }
+  .chip input:checked + span { background: var(--green); border-color: var(--green); color: #fff; }
+  .chip input:focus-visible + span { outline: 3px solid color-mix(in srgb, var(--green) 45%, transparent); outline-offset: 2px; }
+
+  .group { position: relative; display: flex; gap: 0.85rem; padding: 1rem; border: 1.5px solid var(--green); border-radius: 12px; background: #fff; cursor: pointer; }
+  .group input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+  .group .box { flex: none; width: 1.6rem; height: 1.6rem; border: 2px solid var(--green); border-radius: 6px; background: #fff; }
+  .group input:checked ~ .box {
+    background: var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.5l3 3 6-7'/%3E%3C/svg%3E") center / 85% no-repeat;
+  }
+  .group:has(input:checked) { background: #eaf3ee; }
+  .group:has(input:focus-visible) { outline: 3px solid color-mix(in srgb, var(--green) 45%, transparent); outline-offset: 2px; }
+  .words { display: grid; gap: 0.3rem; line-height: 1.4; }
+  .words span { color: #45413a; }
+
+  button, .go {
+    display: block; width: 100%; text-align: center; background: var(--green); color: #fff;
+    font-weight: 600; font-size: 1.125rem; padding: 1rem; border-radius: 12px; cursor: pointer;
+  }
+  button:hover, .go:hover { background: #08472e; }
+  button:focus-visible, .go:focus-visible { outline: 3px solid color-mix(in srgb, var(--green) 45%, transparent); outline-offset: 3px; }
+  .small { font-size: 0.9375rem; color: var(--quiet); text-align: center; margin-top: -0.35rem; }
+
+  .gift { margin-top: 1.75rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+  .gift h2 { font-family: var(--font-display); font-size: 1.6rem; line-height: 1.15; }
+  .gift p { margin: 0.5rem 0 1.15rem; line-height: 1.5; color: var(--quiet); }
+
+  @media (min-width: 960px) {
+    .eh { display: grid; grid-template-columns: 44fr 56fr; }
+    .photo { height: 100vh; max-height: none; position: sticky; top: 0; }
+    .photo :global(img) { object-position: 55% 50%; }
+    .side { padding: 4rem 3rem; width: 100%; }
+    h1 { font-size: 2.75rem; }
+  }
+</style>

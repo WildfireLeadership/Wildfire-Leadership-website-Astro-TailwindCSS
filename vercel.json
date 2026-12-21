@@ -19,6 +19,7 @@
     }
   ],
   "redirects": [
+    { "source": "/ignite-your-year", "destination": "/ignite-test/", "statusCode": 302 },
     { "source": "/invest-marriage", "destination": "https://invest.wildfireleadership.com/", "statusCode": 301 },
     { "source": "/invest-marriage/", "destination": "https://invest.wildfireleadership.com/", "statusCode": 301 },
     { "source": "/churches", "destination": "/faith-community", "statusCode": 301 },

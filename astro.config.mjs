@@ -8,8 +8,8 @@ import tailwindcss from '@tailwindcss/vite';
 // there), so canonicals, the sitemap and JSON-LD all use the www host.
 export default defineConfig({
   site: 'https://www.wildfireleadership.com',
-  // /pricing is for sending to people, not for search (noindex on the page too).
-  integrations: [sitemap({ filter: (page) => !page.endsWith('/pricing/') })],
+  // /pricing and /equip-homes are for sending to people, not for search (noindex on the pages too).
+  integrations: [sitemap({ filter: (page) => !/\/(pricing|equip-homes)\/$/.test(page) })],
   vite: {
     plugins: [tailwindcss()]
   }
