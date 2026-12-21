@@ -8,6 +8,8 @@
  * The form posts to /api/form (emails info@wildfireleadership.com), like every form on this site.
  * After sending, the same page shows the thank-you with the Ignite Your Year planner.
  * No payment here: paying to hold a spot is a separate page.
+ * The words under the headline, in the weekly section and in the first-group section are
+ * Stephanie's own (2026-12-21). Change them only when she asks.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FormGuard from '../components/FormGuard.astro';
@@ -23,7 +25,7 @@ const seasons = ['Single', 'Married, no kids', 'Kids at home', 'Kids are grown',
 <BaseLayout
   title="Equip Homes"
   fullTitle="Equip Homes with Stephanie Lammers"
-  description="Simple weekly rhythms for your life and your home, with Stephanie Lammers. Add your name to hear first."
+  description="Simple weekly rhythms for your life and your home, rooted in biblical womanhood, with Stephanie Lammers. Add your name to hear first."
   ogImage="/images/equip-homes-share.jpg"
   noindex
   siteHeader={false}
@@ -39,7 +41,8 @@ const seasons = ['Single', 'Married, no kids', 'Kids at home', 'Kids are grown',
         <div class="hero-words">
           <p class="mark">Equip Homes <span>with Stephanie Lammers</span></p>
           <h1>Make home, one rhythm at a time.</h1>
-          <p class="hero-sub">Simple weekly rhythms for your life and your home, for women in every season.</p>
+          <p class="hero-sub">Simple weekly rhythms for your life and your home, rooted in biblical womanhood, for women in every season.</p>
+          <p class="hero-sub two">Live teaching, honest conversation, and one small practice each week.</p>
           <a class="cta" href="#join">Add my name</a>
         </div>
       </header>
@@ -50,8 +53,7 @@ const seasons = ['Single', 'Married, no kids', 'Kids at home', 'Kids are grown',
         </div>
         <div class="promise-words">
           <h2 class="rise">One small thing a week.</h2>
-          <p class="rise">Each week brings one simple rhythm to practice at home, until it stops being a goal and becomes part of how your family lives.</p>
-          <p class="rise">For women in every season: single, newly married, raising kids, empty nest, and grandma.</p>
+          <p class="rise">Each week, Stephanie will teach live on biblical womanhood and the culture of our homes, answer your questions, and give you one simple rhythm to practice. Over time, those small rhythms can help create a home of peace, purpose, and legacy, a home your children want to come back to.</p>
         </div>
       </section>
 
@@ -61,11 +63,11 @@ const seasons = ['Single', 'Married, no kids', 'Kids at home', 'Kids are grown',
         </div>
         <div class="group-words">
           <h2 class="rise">The first group starts February 2.</h2>
-          <p class="rise">A twelve week trial run for moms, with Stephanie on video. More groups will follow.</p>
+          <p class="rise">Our first Equip Homes group is a twelve-week journey for moms. Stephanie will be live with you each Tuesday night for teaching on biblical womanhood and home culture, conversation, and Q&amp;A. This will not be a recorded course you watch alone. More groups for women in other seasons will follow.</p>
           <dl class="rise">
             <div><dt>When</dt><dd>12 Tuesday nights, 7:30 to 8:30 pm Eastern</dd></div>
             <div><dt>Starts</dt><dd>Tuesday, February 2</dd></div>
-            <div><dt>Where</dt><dd>On video, from your own home</dd></div>
+            <div><dt>Where</dt><dd>Live on video, from your own home</dd></div>
             <div><dt>Cost</dt><dd>$49 for all twelve weeks</dd></div>
           </dl>
           <p class="rise note">Save your spot below. Nothing to pay today.</p>
@@ -209,14 +211,16 @@ const seasons = ['Single', 'Married, no kids', 'Kids at home', 'Kids are grown',
 
   /* Hero: her photo fills the first screen */
   .hero { position: relative; height: 100svh; min-height: 34rem; overflow: hidden; color: #fff; background: #d9d4cc; }
-  .hero-photo { position: absolute; inset: 0; }
+  /* taller than the screen and pulled up, so her face stays above the words */
+  .hero-photo { position: absolute; left: 0; width: 100%; top: -20%; height: 120%; }
   .hero-photo :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 48% 30%; animation: drift 22s ease-out both; }
   @keyframes drift { from { transform: scale(1.09); } to { transform: scale(1); } }
   /* a neutral scrim, only where the words sit */
-  .hero::after { content: ''; position: absolute; inset: 40% 0 0; background: linear-gradient(to top, rgb(20 18 16 / 0.72), rgb(20 18 16 / 0)); pointer-events: none; }
+  .hero::after { content: ''; position: absolute; inset: 22% 0 0; background: linear-gradient(to top, rgb(20 18 16 / 0.82), rgb(20 18 16 / 0.58) 55%, rgb(20 18 16 / 0)); pointer-events: none; }
   .hero-words { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; padding: 0 1.5rem 2.4rem; }
   .hero h1 { font-size: clamp(3rem, 13.6vw, 4.2rem); line-height: 0.95; margin-top: 0.55rem; }
-  .hero-sub { font-size: 1.125rem; line-height: 1.45; margin-top: 0.9rem; max-width: 24rem; }
+  .hero-sub { font-size: 1.0625rem; line-height: 1.42; margin-top: 0.8rem; max-width: 24rem; text-wrap: pretty; }
+  .hero-sub.two { margin-top: 0.5rem; }
   .cta {
     display: inline-block; margin-top: 1.5rem; padding: 1rem 1.9rem; background: var(--paper); color: var(--ink);
     font-weight: 600; font-size: 1.0625rem; border-radius: 999px; transition: transform 0.15s, background 0.15s;
@@ -315,9 +319,12 @@ const seasons = ['Single', 'Married, no kids', 'Kids at home', 'Kids are grown',
 
   @media (min-width: 960px) {
     .hero-words { padding: 0 6vw 7vh; max-width: 62rem; }
-    .hero h1 { font-size: clamp(5rem, 8.2vw, 8.5rem); line-height: 0.92; }
-    .hero-sub { font-size: 1.3rem; max-width: 32rem; }
-    .hero::after { inset: 30% 0 0; }
+    .hero h1 { font-size: clamp(4.5rem, 6.9vw, 7.6rem); line-height: 0.94; }
+    /* wider than the screen, so she stands to the right of the words */
+    .hero-photo { top: 0; height: 100%; width: 132%; }
+    .hero-photo :global(img) { object-position: 50% 33%; }
+    .hero-sub { font-size: 1.25rem; max-width: 31rem; }
+    .hero::after { inset: 0; background: linear-gradient(to top right, rgb(20 18 16 / 0.8), rgb(20 18 16 / 0.4) 42%, rgb(20 18 16 / 0) 68%); }
     .promise { grid-template-columns: 5fr 6fr; gap: 7vw; align-items: center; padding: 9rem 6vw; }
     .promise h2, .join h2 { font-size: 4.75rem; }
     .promise p { font-size: 1.3rem; }
