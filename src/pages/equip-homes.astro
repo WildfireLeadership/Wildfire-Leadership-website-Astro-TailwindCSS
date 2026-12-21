@@ -1,25 +1,21 @@
 ---
 /**
  * The Equip Homes sign-up page. Stephanie's scan code opens this at her gatherings, so it is made
- * for a phone in a full room.
- *
- * The idea: in the 1840s women made album quilts together, and each one signed her own block.
- * So the page is a quilt. Stephanie stands in the wreath of a quilt that a mother of six sewed
- * around 1850 and passed down to her daughter and granddaughter; a woman signs up by writing her
- * name inside a quilt block; twelve signed blocks stand for the twelve Tuesdays.
- * Both quilts: The Metropolitan Museum of Art, Open Access (public domain), objects 19818 and 13877.
+ * for a phone in a full room. A calm, premium lifestyle page built on Stephanie's own photo shoot
+ * (the same photos as her own website): a full-screen photo, a short promise, the first moms
+ * group, and the form.
  *
  * The form posts to /api/form (emails info@wildfireleadership.com), like every form on this site.
- * After sending, the same page shows her signed block and the Ignite Your Year planner.
+ * After sending, the same page shows the thank-you with the Ignite Your Year planner.
  * No payment here: paying to hold a spot is a separate page.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FormGuard from '../components/FormGuard.astro';
 import Img from '../components/Img.astro';
-import wreath from '../assets/images/equip-homes/wreath-quilt.webp';
-import block from '../assets/images/equip-homes/your-block.webp';
-import twelve from '../assets/images/equip-homes/twelve-blocks.webp';
-import flower from '../assets/images/equip-homes/flower.png';
+import windowPhoto from '../assets/images/equip-homes/stephanie-window.jpg';
+import writing from '../assets/images/equip-homes/stephanie-writing.jpg';
+import stairs from '../assets/images/equip-homes/stephanie-stairs.jpg';
+import family from '../assets/images/equip-homes/lammers-family.jpg';
 
 const seasons = ['Single', 'Married, no kids', 'Kids at home', 'Kids are grown', 'Grandma'];
 ---
@@ -32,90 +28,123 @@ const seasons = ['Single', 'Married, no kids', 'Kids at home', 'Kids are grown',
   noindex
   siteHeader={false}
 >
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Gloock&family=La+Belle+Aurore&display=swap" />
-  <div class="eh" style={`--flower:url(${flower.src})`}>
-    <div class="hang" id="hang">
-      <Img src={wreath} alt="Stephanie Lammers standing inside the flower wreath of an 1850s quilt" widths={[750, 1100, 1500, 1942]} sizes="(min-width: 960px) 74vw, 160vw" alpha priority />
-    </div>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" />
+  <div class="eh" id="eh">
+    <!-- The form and everything before it -->
+    <div id="ask">
+      <header class="hero">
+        <div class="hero-photo">
+          <Img src={windowPhoto} alt="Stephanie Lammers in a bright white room by the window" widths={[640, 960, 1400, 2000]} sizes="100vw" priority />
+        </div>
+        <div class="hero-words">
+          <p class="mark">Equip Homes <span>with Stephanie Lammers</span></p>
+          <h1>Make home, one rhythm at a time.</h1>
+          <p class="hero-sub">Simple weekly rhythms for your life and your home, for women in every season.</p>
+          <a class="cta" href="#join">Add my name</a>
+        </div>
+      </header>
 
-    <div class="side">
-      <div id="ask">
-        <h1>Make home, one rhythm at a time.</h1>
-        <p class="lead"><strong>Equip Homes with Stephanie Lammers.</strong> One small thing a week that becomes part of how your family lives. For women in every season.</p>
+      <section class="promise">
+        <div class="promise-photo rise">
+          <Img src={writing} alt="Stephanie smiling as she writes in a notebook" widths={[500, 800, 1200]} sizes="(min-width: 960px) 40vw, 86vw" />
+        </div>
+        <div class="promise-words">
+          <h2 class="rise">One small thing a week.</h2>
+          <p class="rise">Each week brings one simple rhythm to practice at home, until it stops being a goal and becomes part of how your family lives.</p>
+          <p class="rise">For women in every season: single, newly married, raising kids, empty nest, and grandma.</p>
+        </div>
+      </section>
 
-        <form action="/api/form" method="POST" id="eh-form">
-          <input type="hidden" name="_subject" value="Equip Homes sign-up">
-          <input type="hidden" name="_next" value="/equip-homes?sent=true">
-          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <section class="group">
+        <div class="group-photo">
+          <Img src={stairs} alt="Stephanie Lammers at home by a spiral staircase" widths={[500, 800, 1200]} sizes="(min-width: 960px) 38vw, 100vw" />
+        </div>
+        <div class="group-words">
+          <h2 class="rise">The first group starts February 2.</h2>
+          <p class="rise">A twelve week trial run for moms, with Stephanie on video. More groups will follow.</p>
+          <dl class="rise">
+            <div><dt>When</dt><dd>12 Tuesday nights, 7:30 to 8:30 pm Eastern</dd></div>
+            <div><dt>Starts</dt><dd>Tuesday, February 2</dd></div>
+            <div><dt>Where</dt><dd>On video, from your own home</dd></div>
+            <div><dt>Cost</dt><dd>$49 for all twelve weeks</dd></div>
+          </dl>
+          <p class="rise note">Save your spot below. Nothing to pay today.</p>
+        </div>
+      </section>
 
-          <div class="sign">
-            <label for="eh-name">Sign your name</label>
-            <div class="block">
-              <Img src={block} alt="" widths={[400, 820]} sizes="(min-width: 960px) 430px, 90vw" />
-              <input class="ink" id="eh-name" name="name" type="text" autocomplete="name" autocapitalize="words" spellcheck="false" placeholder="Your name" required maxlength="120">
+      <section class="join" id="join">
+        <div class="join-in">
+          <h2>Add your name</h2>
+          <p class="join-sub">Stephanie will share Equip Homes with you first.</p>
+
+          <form action="/api/form" method="POST" id="eh-form">
+            <input type="hidden" name="_subject" value="Equip Homes sign-up">
+            <input type="hidden" name="_next" value="/equip-homes?sent=true">
+            <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+            <div class="field">
+              <label for="eh-name">Your name</label>
+              <input id="eh-name" name="name" type="text" autocomplete="name" autocapitalize="words" required maxlength="120">
             </div>
-          </div>
-
-          <div class="field">
-            <label for="eh-email">Email</label>
-            <input id="eh-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="200">
-          </div>
-          <div class="field">
-            <label for="eh-phone">Cell phone <span>(optional)</span></label>
-            <input id="eh-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="40">
-          </div>
-
-          <fieldset>
-            <legend>Your season of life</legend>
-            <div class="chips">
-              {seasons.map((s) => (
-                <label class="chip"><input type="radio" name="season_of_life" value={s} required><span>{s}</span></label>
-              ))}
+            <div class="field">
+              <label for="eh-email">Email</label>
+              <input id="eh-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="200">
             </div>
-          </fieldset>
+            <div class="field">
+              <label for="eh-phone">Cell phone <span>(optional)</span></label>
+              <input id="eh-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="40">
+            </div>
 
-          <label class="group">
-            <Img src={twelve} alt="Twelve signed quilt blocks, one for each Tuesday" widths={[500, 900, 1330]} sizes="(min-width: 960px) 34rem, 92vw" />
-            <span class="row">
+            <fieldset>
+              <legend>Your season of life</legend>
+              <div class="chips">
+                {seasons.map((s) => (
+                  <label class="chip"><input type="radio" name="season_of_life" value={s} required><span>{s}</span></label>
+                ))}
+              </div>
+            </fieldset>
+
+            <label class="spot">
               <input type="checkbox" name="wants_first_moms_group" value="Yes, save me a spot">
               <span class="box" aria-hidden="true"></span>
               <span class="words">
                 <strong>I'm a mom, save me a spot in the first group</strong>
-                <span>12 Tuesday nights on video with Stephanie, starting February 2, 7:30 to 8:30 pm Eastern. $49 total, nothing to pay today.</span>
+                <span>12 Tuesday nights from February 2. $49 total, nothing to pay today.</span>
               </span>
-            </span>
-          </label>
+            </label>
 
-          <div class="field">
-            <label for="eh-help">What would help your home most right now? <span>(optional)</span></label>
-            <textarea id="eh-help" name="what_would_help_most" rows="2" maxlength="1000"></textarea>
-          </div>
+            <div class="field">
+              <label for="eh-help">What would help your home most right now? <span>(optional)</span></label>
+              <textarea id="eh-help" name="what_would_help_most" rows="3" maxlength="1000"></textarea>
+            </div>
 
-          <button type="submit">Add my name</button>
-          <p class="small">We will use this to share Equip Homes and other Wildfire tools for your family.</p>
-        </form>
-      </div>
-
-      <div id="thanks" hidden>
-        <div class="block signed" id="signed" hidden>
-          <Img src={block} alt="" widths={[400, 820]} sizes="(min-width: 960px) 430px, 90vw" eager />
-          <p class="ink"><span id="signed-name"></span></p>
+            <button type="submit">Add my name</button>
+            <p class="small">We will use this to share Equip Homes and other Wildfire tools for your family.</p>
+          </form>
         </div>
-        <h1 tabindex="-1">You're on the list!</h1>
-        <p class="lead">Stephanie will be in touch soon. Moms who asked for a spot will hear from her in January.</p>
+      </section>
+
+      <footer class="close">
+        <Img src={family} alt="Stephanie and Bill Lammers walking arm in arm with their family" widths={[800, 1400, 2000]} sizes="100vw" />
+        <p>Equip Homes with Stephanie Lammers<span>Wildfire Leadership</span></p>
+      </footer>
+    </div>
+
+    <!-- After sending -->
+    <div id="thanks" hidden>
+      <div class="thanks-photo">
+        <Img src={writing} alt="Stephanie smiling as she writes in a notebook" widths={[640, 960, 1400]} sizes="(min-width: 960px) 50vw, 100vw" eager />
+      </div>
+      <div class="thanks-words">
+        <p class="mark">Equip Homes <span>with Stephanie Lammers</span></p>
+        <h1 tabindex="-1">You're on the list.</h1>
+        <p class="lead">Thank you<span id="thanks-name"></span>. Stephanie will be in touch soon, and moms who asked for a spot will hear from her in January.</p>
         <div class="gift">
           <h2>A gift to start your new year</h2>
           <p>Ignite Your Year walks you through looking back on 2026 and choosing what matters most for 2027. Set aside 30 to 45 minutes.</p>
-          <a class="go" href="/ignite-your-year">Open Ignite Your Year</a>
+          <a class="cta dark" href="/ignite-your-year">Open Ignite Your Year</a>
         </div>
       </div>
-
-      <section class="story">
-        <h2>What you make at home gets handed down.</h2>
-        <p>Emeline Ludington, a mother of six, sewed the wreath quilt around 1850. She passed it to her daughter, who passed it to hers.</p>
-        <p>The small blocks come from a Baltimore quilt begun in 1846. Almost every block was signed by a different person.</p>
-        <p class="credit">Quilts: The Metropolitan Museum of Art, <a href="https://www.metmuseum.org/art/collection/search/19818">Ludington</a> and <a href="https://www.metmuseum.org/art/collection/search/13877">Baltimore</a>.</p>
-      </section>
     </div>
   </div>
 </BaseLayout>
@@ -123,33 +152,18 @@ const seasons = ['Single', 'Married, no kids', 'Kids at home', 'Kids are grown',
 <FormGuard />
 
 <script>
-  const KEY = 'eh-name';
-  // Measure the name in the handwriting and write it smaller when it is long, so it stays inside the wreath.
-  const pen = document.createElement('canvas').getContext('2d')!;
-  const fit = (el: HTMLElement, text: string) => {
-    pen.font = "100px 'La Belle Aurore'";
-    const room = el.clientWidth * 0.98, full = el.closest('.block')!.clientWidth * 0.104;
-    el.style.setProperty('--fit', String(Math.min(1, room / ((pen.measureText(text).width / 100) * full || 1))));
-  };
-
+  const KEY = 'eh-first-name';
   const form = document.getElementById('eh-form') as HTMLFormElement;
-  const nameInput = form.elements.namedItem('name') as HTMLInputElement;
-  nameInput.addEventListener('input', () => fit(nameInput, nameInput.value));
-  document.fonts.load("100px 'La Belle Aurore'").then(() => { if (nameInput.value) fit(nameInput, nameInput.value); });
 
   if (new URLSearchParams(location.search).get('sent') === 'true') {
     document.getElementById('ask')!.hidden = true;
     const thanks = document.getElementById('thanks')!;
     thanks.hidden = false;
-    let name = '';
-    try { name = sessionStorage.getItem(KEY) || ''; sessionStorage.removeItem(KEY); } catch {}
-    if (name) {
-      const out = document.getElementById('signed-name')!;
-      out.textContent = name;
-      document.getElementById('signed')!.hidden = false;
-      document.fonts.load("100px 'La Belle Aurore'").then(() => fit(out.parentElement!, name));
-      document.querySelector('.eh')!.classList.add('has-name');
-    }
+    try {
+      const first = sessionStorage.getItem(KEY);
+      if (first) document.getElementById('thanks-name')!.textContent = `, ${first}`;
+      sessionStorage.removeItem(KEY);
+    } catch {}
     thanks.querySelector<HTMLElement>('h1')!.focus({ preventScroll: true });
     // A fresh scan or refresh should bring back the form.
     history.replaceState(null, '', '/equip-homes');
@@ -157,135 +171,168 @@ const seasons = ['Single', 'Married, no kids', 'Kids at home', 'Kids are grown',
 
   // The name in the subject line, so the inbox reads as a list of women.
   form.addEventListener('submit', () => {
-    const name = nameInput.value.trim();
+    const name = (form.elements.namedItem('name') as HTMLInputElement).value.trim();
     const first = (form.elements.namedItem('wants_first_moms_group') as HTMLInputElement).checked;
     (form.elements.namedItem('_subject') as HTMLInputElement).value =
       `Equip Homes sign-up${first ? ' (first group)' : ''}: ${name}`;
-    try { sessionStorage.setItem(KEY, name); } catch {}
+    try { sessionStorage.setItem(KEY, name.split(/\s+/)[0] || ''); } catch {}
   });
+
+  // Words rise in as each section scrolls into view. Without script, or with reduced motion, they simply show.
+  const rise = document.querySelectorAll<HTMLElement>('.rise');
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.getElementById('eh')!.classList.add('moving');
+    const seen = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); }
+    }, { rootMargin: '0px 0px -8% 0px' });
+    rise.forEach((el, i) => { el.style.setProperty('--d', `${(i % 4) * 90}ms`); seen.observe(el); });
+  }
 </script>
 
 <style>
-  /* Colors come off the quilts: petal pink, leaf green, turkey red, cloth white. */
   .eh {
-    --petal: #f7d0ca;
-    --leaf: #17492f;
-    --deep: #0e3320;
-    --red: #9e1230;
-    --cloth: #fffdfa;
-    --ring: rgb(23 73 47 / 0.35);
-    background: var(--petal);
-    color: #1c2f24;
+    --stone: #f3eee7;
+    --paper: #fbf9f6;
+    --ink: #24211d;
+    --slate: #3e4d49;
+    --slate-deep: #2f3b38;
+    --soft: #5c5750;
+    --ring: rgb(62 77 73 / 0.35);
+    background: var(--stone);
+    color: var(--ink);
     font-family: Figtree, ui-sans-serif, system-ui, sans-serif;
     overflow-x: clip;
   }
+  h1, h2 { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; letter-spacing: -0.012em; text-wrap: balance; }
+  .mark { font-weight: 600; font-size: 1rem; }
+  .mark span { font-weight: 400; opacity: 0.85; }
 
-  /* The quilt hangs from the top of the page, its scalloped edge showing. */
-  .hang { overflow: hidden; }
-  .hang :global(img) { display: block; width: 158vw; max-width: none; height: auto; margin: -20vw 0 0 -29vw; }
+  /* Hero: her photo fills the first screen */
+  .hero { position: relative; height: 100svh; min-height: 34rem; overflow: hidden; color: #fff; background: #d9d4cc; }
+  .hero-photo { position: absolute; inset: 0; }
+  .hero-photo :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 48% 30%; animation: drift 22s ease-out both; }
+  @keyframes drift { from { transform: scale(1.09); } to { transform: scale(1); } }
+  /* a neutral scrim, only where the words sit */
+  .hero::after { content: ''; position: absolute; inset: 40% 0 0; background: linear-gradient(to top, rgb(20 18 16 / 0.72), rgb(20 18 16 / 0)); pointer-events: none; }
+  .hero-words { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; padding: 0 1.5rem 2.4rem; }
+  .hero h1 { font-size: clamp(3rem, 13.6vw, 4.2rem); line-height: 0.95; margin-top: 0.55rem; }
+  .hero-sub { font-size: 1.125rem; line-height: 1.45; margin-top: 0.9rem; max-width: 24rem; }
+  .cta {
+    display: inline-block; margin-top: 1.5rem; padding: 1rem 1.9rem; background: var(--paper); color: var(--ink);
+    font-weight: 600; font-size: 1.0625rem; border-radius: 999px; transition: transform 0.15s, background 0.15s;
+  }
+  .cta:hover { background: #fff; }
+  .cta:active { transform: scale(0.97); }
+  .cta:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .cta.dark { background: var(--slate); color: #fff; }
+  .cta.dark:hover { background: var(--slate-deep); }
+  .cta.dark:focus-visible { outline-color: var(--ring); }
 
-  .side { padding: 1.35rem 1.35rem 3.5rem; max-width: 40rem; margin: 0 auto; }
-  h1, h2 { font-family: Gloock, Georgia, serif; font-weight: 400; color: var(--leaf); text-wrap: balance; }
-  h1 { font-size: clamp(2.4rem, 11.4vw, 3.2rem); line-height: 1; letter-spacing: -0.02em; outline: none; }
-  .lead { margin-top: 0.85rem; font-size: 1.125rem; line-height: 1.5; text-wrap: pretty; }
-  .lead strong { font-weight: 600; }
+  /* The promise */
+  .promise { padding: 4.5rem 1.5rem 5rem; display: grid; gap: 2.25rem; }
+  .promise-photo :global(img) { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; display: block; }
+  .promise h2 { font-size: clamp(2.6rem, 11vw, 3.4rem); line-height: 1; }
+  .promise p { font-size: 1.1875rem; line-height: 1.55; margin-top: 1.1rem; max-width: 30rem; }
 
-  form { margin-top: 2rem; display: grid; gap: 1.4rem; }
-  .field label, legend { display: block; font-weight: 600; font-size: 1.0625rem; margin-bottom: 0.45rem; }
-  .field label span { font-weight: 400; }
+  /* The first group */
+  .group { background: var(--slate); color: #fff; }
+  .group-photo :global(img) { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 28%; display: block; }
+  .group-words { padding: 3.25rem 1.5rem 4rem; }
+  .group h2 { font-size: clamp(2.5rem, 10.6vw, 3.3rem); line-height: 1; }
+  .group-words > p { font-size: 1.1875rem; line-height: 1.5; margin-top: 1rem; max-width: 30rem; }
+  dl { margin-top: 2rem; display: grid; gap: 1.1rem; }
+  dl div { display: grid; grid-template-columns: 5rem 1fr; gap: 1rem; padding-top: 1.1rem; box-shadow: inset 0 1px rgb(255 255 255 / 0.22); }
+  dt { font-size: 1rem; opacity: 0.8; }
+  dd { font-size: 1.125rem; line-height: 1.4; }
+  .group .note { margin-top: 2rem; font-weight: 600; }
+
+  /* The form */
+  .join { padding: 4.5rem 1.5rem 5rem; background: var(--paper); scroll-margin-top: 0; }
+  .join-in { max-width: 34rem; margin: 0 auto; }
+  .join h2 { font-size: clamp(2.6rem, 11vw, 3.4rem); line-height: 1; }
+  .join-sub { font-size: 1.125rem; margin-top: 0.7rem; color: var(--soft); }
+  form { margin-top: 2.25rem; display: grid; gap: 1.5rem; }
+  .field label, legend { display: block; font-weight: 500; font-size: 1.0625rem; margin-bottom: 0.5rem; }
+  .field label span { color: var(--soft); font-weight: 400; }
   .field input, textarea {
-    width: 100%; font-size: 1.125rem; padding: 0.85rem 0.9rem; background: var(--cloth);
-    border: 1.5px solid #6d8375; border-radius: 4px;
+    width: 100%; font-size: 1.125rem; padding: 0.95rem 1rem; background: #fff; color: var(--ink);
+    border: 1.5px solid #9a948b; border-radius: 10px; transition: border-color 0.15s;
   }
   textarea { resize: vertical; display: block; }
-  .field input:focus-visible, textarea:focus-visible { outline: 3px solid var(--ring); border-color: var(--leaf); }
+  .field input:hover, textarea:hover { border-color: var(--ink); }
+  .field input:focus-visible, textarea:focus-visible { outline: 3px solid var(--ring); border-color: var(--slate); }
 
-  /* Her block: a real quilt block with an open middle, and she writes in it. */
-  .sign label { display: block; font-family: Gloock, Georgia, serif; font-size: 1.75rem; color: var(--leaf); margin-bottom: 0.6rem; }
-  .block { position: relative; border: 0.8rem solid var(--red); container-type: inline-size; }
-  .block :global(img) { display: block; width: 100%; height: auto; }
-  .ink {
-    position: absolute; left: 27%; top: 39.5%; width: 48%; height: 19%;
-    display: grid; place-items: center;
-    font-family: 'La Belle Aurore', 'Snell Roundhand', cursive; color: #2a2320; text-align: center; white-space: nowrap;
-    font-size: max(15px, calc(10.4cqw * var(--fit, 1))); line-height: 1.2;
-    background: none; padding: 0; border: 0;
-  }
-  input.ink { display: block; text-align: center; border-bottom: 2px dashed #7b6a5f; caret-color: var(--red); border-radius: 0; }
-  input.ink::placeholder { color: #75655c; opacity: 1; }
-  input.ink:focus { outline: none; border-bottom: 2px solid var(--red); }
-  .block:focus-within { outline: 3px solid var(--ring); outline-offset: 3px; }
-
-  .chips { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.6rem; }
   .chip { position: relative; cursor: pointer; }
-  .chip input, .group input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .chip input, .spot input { position: absolute; opacity: 0; width: 1px; height: 1px; }
   .chip span {
-    display: block; padding: 0.72rem 1rem; font-size: 1.0625rem; background: var(--cloth); border: 1.5px solid #6d8375; border-radius: 4px;
-    transition: background 0.15s, color 0.15s;
+    display: block; padding: 0.75rem 1.15rem; font-size: 1.0625rem; background: #fff;
+    border: 1.5px solid #9a948b; border-radius: 999px; transition: background 0.15s, color 0.15s, border-color 0.15s;
   }
-  .chip:hover span { border-color: var(--leaf); }
-  .chip input:checked + span { background: var(--leaf); border-color: var(--leaf); color: #fff; }
+  .chip:hover span { border-color: var(--ink); }
+  .chip input:checked + span { background: var(--slate); border-color: var(--slate); color: #fff; }
   .chip input:focus-visible + span { outline: 3px solid var(--ring); outline-offset: 2px; }
-  /* Choosing something sews a flower on. */
-  .chip::after {
-    content: ''; position: absolute; top: -0.8rem; right: -0.65rem; width: 1.9rem; height: 1.9rem;
-    background: var(--flower) center / contain no-repeat; transform: scale(0) rotate(-70deg); transition: transform 0.32s cubic-bezier(0.3, 1.5, 0.5, 1); pointer-events: none;
+
+  .spot { display: grid; grid-template-columns: auto 1fr; gap: 1rem; padding: 1.3rem 1.25rem; background: var(--stone); border-radius: 14px; cursor: pointer; transition: background 0.2s; }
+  .spot:has(input:checked) { background: #e6ece9; }
+  .spot:has(input:focus-visible) { outline: 3px solid var(--ring); outline-offset: 2px; }
+  .box { position: relative; width: 1.6rem; height: 1.6rem; border: 1.5px solid var(--ink); border-radius: 6px; background: #fff; margin-top: 0.1rem; transition: background 0.15s, border-color 0.15s; }
+  .box::after { content: ''; position: absolute; left: 0.5rem; top: 0.18rem; width: 0.42rem; height: 0.8rem; border: solid #fff; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg) scale(0); transition: transform 0.2s; }
+  .spot input:checked + .box { background: var(--slate); border-color: var(--slate); }
+  .spot input:checked + .box::after { transform: rotate(45deg) scale(1); }
+  .words strong { display: block; font-weight: 600; font-size: 1.125rem; line-height: 1.3; }
+  .words > span { display: block; margin-top: 0.35rem; font-size: 1.0625rem; line-height: 1.45; color: var(--soft); }
+
+  button {
+    display: block; width: 100%; background: var(--slate); color: #fff; font-weight: 600; font-size: 1.1875rem;
+    padding: 1.15rem; border-radius: 999px; cursor: pointer; transition: background 0.15s, transform 0.1s;
   }
-  .chip:has(input:checked) { z-index: 1; }
-  .chip:has(input:checked)::after { transform: none; }
+  button:hover { background: var(--slate-deep); }
+  button:active { transform: scale(0.985); }
+  button:focus-visible { outline: 3px solid var(--ring); outline-offset: 3px; }
+  .small { font-size: 1rem; line-height: 1.45; text-align: center; color: var(--soft); text-wrap: balance; margin-top: -0.4rem; }
 
-  .group { display: block; background: var(--red); color: #fff; cursor: pointer; margin: 0.4rem 0; }
-  .group :global(img) { display: block; width: 100%; height: auto; }
-  .row { position: relative; display: grid; grid-template-columns: auto 1fr; gap: 0.95rem; padding: 0.7rem 1.1rem 1.35rem; }
-  .box { position: relative; width: 2.3rem; height: 2.3rem; background: var(--cloth); border-radius: 4px; margin-top: 0.1rem; transition: border-radius 0.2s; }
-  .group input:checked + .box { border-radius: 50%; }
-  .box::after {
-    content: ''; position: absolute; inset: 0.15rem; background: var(--flower) center / contain no-repeat;
-    transform: scale(0) rotate(-70deg); transition: transform 0.32s cubic-bezier(0.3, 1.5, 0.5, 1);
-  }
-  .group input:checked + .box::after { transform: none; }
-  .group:has(input:focus-visible) { outline: 3px solid var(--ring); outline-offset: 3px; }
-  .words strong { display: block; font-weight: 600; font-size: 1.1875rem; line-height: 1.3; }
-  .words > span { display: block; margin-top: 0.4rem; font-size: 1.0625rem; line-height: 1.45; }
+  /* Close: the family */
+  .close { position: relative; color: #fff; }
+  .close :global(img) { width: 100%; height: 72svh; min-height: 24rem; object-fit: cover; object-position: 50% 45%; display: block; }
+  .close::after { content: ''; position: absolute; inset: 55% 0 0; background: linear-gradient(to top, rgb(20 18 16 / 0.6), rgb(20 18 16 / 0)); }
+  .close p { position: absolute; z-index: 1; left: 1.5rem; right: 1.5rem; bottom: 1.75rem; font-family: 'Instrument Serif', Georgia, serif; font-size: 1.9rem; line-height: 1.1; }
+  .close p span { display: block; font-family: Figtree, sans-serif; font-size: 1rem; margin-top: 0.4rem; opacity: 0.9; }
 
-  button, .go {
-    display: block; width: 100%; text-align: center; background: var(--leaf); color: #fff;
-    font-weight: 600; font-size: 1.1875rem; padding: 1.1rem; border-radius: 4px; cursor: pointer;
-    transition: background 0.15s, transform 0.1s;
-  }
-  button:hover, .go:hover { background: var(--deep); }
-  button:active, .go:active { transform: scale(0.985); }
-  button:focus-visible, .go:focus-visible { outline: 3px solid var(--ring); outline-offset: 3px; }
-  .small { font-size: 1rem; line-height: 1.45; text-align: center; text-wrap: balance; margin-top: -0.4rem; }
+  /* Thank-you */
+  .thanks-photo :global(img) { width: 100%; height: 46svh; object-fit: cover; object-position: 50% 26%; display: block; }
+  .thanks-words { padding: 2.25rem 1.5rem 4rem; max-width: 36rem; margin: 0 auto; }
+  .thanks-words h1 { font-size: clamp(3rem, 13vw, 4rem); line-height: 1; margin-top: 0.5rem; outline: none; }
+  .lead { font-size: 1.1875rem; line-height: 1.5; margin-top: 0.9rem; }
+  .gift { margin-top: 2rem; padding: 1.75rem 1.5rem; background: var(--paper); border-radius: 18px; }
+  .gift h2 { font-size: 2.1rem; line-height: 1.02; }
+  .gift p { font-size: 1.0625rem; line-height: 1.5; margin-top: 0.65rem; }
+  .gift .cta { margin-top: 1.35rem; }
 
-  .story { margin-top: 4rem; }
-  .story h2 { font-size: 1.75rem; line-height: 1.08; }
-  .story p { margin-top: 0.8rem; font-size: 1.0625rem; line-height: 1.5; text-wrap: pretty; }
-  .story .credit { font-size: 1rem; }
-  .story a { text-decoration: underline; text-underline-offset: 3px; }
-
-  .signed { width: min(100%, 23rem); margin: 0 auto 1.75rem; }
-  .gift { margin-top: 1.75rem; padding: 1.5rem 1.35rem; background: var(--cloth); }
-  .gift h2 { font-size: 1.7rem; line-height: 1.08; }
-  .gift p { margin: 0.6rem 0 1.2rem; font-size: 1.0625rem; line-height: 1.5; }
-
-  @media (max-width: 959px) {
-    /* Her block runs edge to edge, so there is room to write. */
-    .sign .block { margin-inline: -1.35rem; border-inline: 0; }
-    /* The thank-you opens on her own signed block. */
-    .has-name .hang { display: none; }
-  }
+  /* Words rise as they come into view (only when script runs and motion is welcome) */
+  .moving .rise { opacity: 0; transform: translateY(22px); transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); transition-delay: var(--d, 0ms); }
+  .moving .rise.in { opacity: 1; transform: none; }
 
   @media (min-width: 960px) {
-    .eh { display: grid; grid-template-columns: minmax(0, 1fr) min(40rem, 50vw); }
-    .hang { position: sticky; top: 0; height: 100vh; }
-    .hang :global(img) { position: absolute; left: 50%; top: 50%; width: auto; height: 104vh; margin: 0; transform: translate(-50%, -50%); }
-    .side { padding: 4rem 4rem 5rem 2rem; width: 100%; margin: 0; max-width: none; }
-    h1 { font-size: clamp(3.2rem, 5vw, 4.25rem); }
-    .sign .block { max-width: 27rem; }
-    .signed { margin-left: 0; }
+    .hero-words { padding: 0 6vw 7vh; max-width: 62rem; }
+    .hero h1 { font-size: clamp(5rem, 8.2vw, 8.5rem); line-height: 0.92; }
+    .hero-sub { font-size: 1.3rem; max-width: 32rem; }
+    .hero::after { inset: 30% 0 0; }
+    .promise { grid-template-columns: 5fr 6fr; gap: 7vw; align-items: center; padding: 9rem 6vw; }
+    .promise h2, .join h2 { font-size: 4.75rem; }
+    .promise p { font-size: 1.3rem; }
+    .group { display: grid; grid-template-columns: 1fr 1fr; }
+    .group-photo :global(img) { height: 100%; aspect-ratio: auto; min-height: 44rem; }
+    .group-words { padding: 7rem 6vw; align-self: center; }
+    .group h2 { font-size: 4.25rem; }
+    .join { padding: 8rem 6vw; }
+    .close :global(img) { height: 88vh; }
+    .close p { left: 6vw; bottom: 3rem; font-size: 3rem; }
+    #thanks:not([hidden]) { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; }
+    .thanks-photo :global(img) { height: 100vh; position: sticky; top: 0; }
+    .thanks-words { align-self: center; padding: 4rem 6vw; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .chip::after, .box::after { transition: none; }
+    .hero-photo :global(img) { animation: none; }
   }
 </style>
