@@ -257,7 +257,8 @@ const seasons = ['Single', 'Married, no kids', 'Kids at home', 'Kids are grown',
     });
     fix.append(use);
   };
-  email.addEventListener('change', suggest);
+  // A moment late, on purpose: her next tap ends the typing, and the page must not move under that tap.
+  email.addEventListener('change', () => setTimeout(suggest, 350));
 
   // The name in the subject line, so the inbox reads as a list of women.
   form.addEventListener('submit', () => {
