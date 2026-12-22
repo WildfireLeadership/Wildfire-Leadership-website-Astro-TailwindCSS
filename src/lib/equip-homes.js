@@ -79,20 +79,21 @@ const firstName = (name) => {
 
 /**
  * DRAFT WORDS, waiting on Stephanie. Written as Wildfire, not as her, and only with details she has
- * confirmed. The start time is left out on purpose until she confirms the time zone.
+ * confirmed. The start time is left out on purpose until she confirms the time zone. The price is left
+ * out too: Will and Bill want nothing that feels transactional in this email.
  */
 export function confirmationEmail(get) {
   const first = firstName(get('name'));
   const wantsSpot = get('wants_first_moms_group') !== '';
   const hello = first ? `Hi ${first},` : 'Hi,';
   const opening = "Thank you for adding your name to Equip Homes with Stephanie Lammers. We're so glad you're here.";
-  const facts = ['12 Tuesday nights, starting February 2', 'Live on video, from your own home', '$49 total, nothing to pay today'];
+  const facts = ['12 Tuesday nights, starting February 2', 'Live on video, from your own home'];
   const closing = 'Have a question? Just reply to this email.';
   const why =
     "You're getting this because this address was added at wildfireleadership.com/equip-homes. If that wasn't you, or you'd like to come off the list, reply and tell us.";
 
   const middle = wantsSpot
-    ? { lead: 'You asked for a spot in the first group, for moms:', facts, after: "We'll email you the next step for your spot before the group starts." }
+    ? { lead: 'You asked for a spot in the first group, for moms:', facts, after: "We'll email you the details before the group starts." }
     : { lead: "The first group is for moms. More groups for women in other seasons will follow, and we'll email you about them.", facts: [], after: '' };
 
   const text = [hello, opening, middle.lead, middle.facts.map((f) => `- ${f}`).join('\n'), middle.after, closing, 'Wildfire Leadership', why]

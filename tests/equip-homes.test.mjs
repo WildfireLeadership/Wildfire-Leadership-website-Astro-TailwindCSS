@@ -75,7 +75,8 @@ test('saved to the list, office told, and she is told to look for her email', as
   const [office, hers] = emails;
   assert.match(office.html, /Calmer &lt;b&gt;evenings/);
   assert.deepEqual([hers.to, hers.reply_to, hers.cc], [['anna@example.com'], 'info@wildfireleadership.com', undefined]);
-  assert.match(hers.text, /Hi Anna,[\s\S]*February 2[\s\S]*\$49 total, nothing to pay today/);
+  assert.match(hers.text, /Hi Anna,[\s\S]*February 2[\s\S]*from your own home/);
+  assert.doesNotMatch(hers.text + hers.html, /\$|\bpay\b|price|cost/i);
 });
 
 test('the confirmation never states the start time or time zone', async () => {
