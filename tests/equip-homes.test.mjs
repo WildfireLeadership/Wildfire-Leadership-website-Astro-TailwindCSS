@@ -47,7 +47,7 @@ const stamp = async () => {
 };
 const ANNA = {
   _subject: 'Equip Homes sign-up (first group): Anna Sample', _next: '/equip-homes?sent=true#thanks', _honey: '', name: 'Anna Sample', email: 'anna@example.com',
-  phone: '555 0100', season_of_life: 'Kids at home', wants_first_moms_group: 'Yes, save me a spot', what_would_help_most: 'Calmer <b>evenings</b>',
+  phone: '555 0100', season_of_life: 'Kids at home', wants_first_moms_group: 'Yes, I would love to join', what_would_help_most: 'Calmer <b>evenings</b>',
 };
 const send = async (changes = {}) => {
   const fields = { _t: await stamp(), ...ANNA, ...changes };

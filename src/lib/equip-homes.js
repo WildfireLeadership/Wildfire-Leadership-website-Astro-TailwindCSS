@@ -93,7 +93,7 @@ export function confirmationEmail(get) {
     "You're getting this because this address was added at wildfireleadership.com/equip-homes. If that wasn't you, or you'd like to come off the list, reply and tell us.";
 
   const middle = wantsSpot
-    ? { lead: 'You asked for a spot in the first group, for moms:', facts, after: "We'll email you the details before the group starts." }
+    ? { lead: "You said you'd love to join our first group, for moms:", facts, after: "We'll email you the details before the group starts." }
     : { lead: "The first group is for moms. More groups for women in other seasons will follow, and we'll email you about them.", facts: [], after: '' };
 
   const text = [hello, opening, middle.lead, middle.facts.map((f) => `- ${f}`).join('\n'), middle.after, closing, 'Wildfire Leadership', why]

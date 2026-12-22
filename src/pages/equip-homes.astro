@@ -8,7 +8,7 @@
  * The form posts to /api/form (emails info@wildfireleadership.com), like every form on this site. It can
  * also add her to a private list and send a confirmation: src/lib/equip-homes.js.
  * After sending, the same page shows the thank-you with the Ignite Your Year planner.
- * No payment here: paying to hold a spot is a separate page.
+ * No price or payment words here: Will and Bill don't want this page to feel transactional (2026-12-22).
  * The words under the headline, in the weekly section and in the first-group section are
  * Stephanie's own (2026-12-21). Change them only when she asks.
  */
@@ -69,9 +69,8 @@ const seasons = ['Single', 'Married, no kids', 'Kids at home', 'Kids are grown',
             <div><dt>When</dt><dd>12 Tuesday nights, 7:30 to 8:30 pm Eastern</dd></div>
             <div><dt>Starts</dt><dd>Tuesday, February 2</dd></div>
             <div><dt>Where</dt><dd>Live on video, from your own home</dd></div>
-            <div><dt>Cost</dt><dd>$49 for all twelve weeks</dd></div>
           </dl>
-          <p class="rise note">Save your spot below. Nothing to pay today.</p>
+          <p class="rise note">Add your name below. We'd love to have you.</p>
         </div>
       </section>
 
@@ -114,11 +113,11 @@ const seasons = ['Single', 'Married, no kids', 'Kids at home', 'Kids are grown',
             </fieldset>
 
             <label class="spot">
-              <input type="checkbox" name="wants_first_moms_group" value="Yes, save me a spot">
+              <input type="checkbox" name="wants_first_moms_group" value="Yes, I would love to join">
               <span class="box" aria-hidden="true"></span>
               <span class="words">
-                <strong>I'm a mom, save me a spot in the first group</strong>
-                <span>12 Tuesday nights from February 2. $49 total, nothing to pay today.</span>
+                <strong>I'm a mom, and I'd love to join the first group</strong>
+                <span>12 Tuesday nights from February 2, live on video.</span>
               </span>
             </label>
 
@@ -147,7 +146,7 @@ const seasons = ['Single', 'Married, no kids', 'Kids at home', 'Kids are grown',
       <div class="thanks-words">
         <p class="mark">Equip Homes <span>with Stephanie Lammers</span></p>
         <h1 tabindex="-1">You're on the list.</h1>
-        <p class="lead">Thank you<span id="thanks-name"></span>. Stephanie will be in touch soon, and moms who asked for a spot will hear from her in January.</p>
+        <p class="lead">Thank you<span id="thanks-name"></span>. Stephanie will be in touch soon, and moms who want to join the first group will hear from her in January.</p>
         <p class="lead" id="thanks-mail" hidden>We just sent you an email with the details. If it isn't there in a few minutes, check your spam folder.</p>
         <div class="gift">
           <h2>A gift to start your new year</h2>
