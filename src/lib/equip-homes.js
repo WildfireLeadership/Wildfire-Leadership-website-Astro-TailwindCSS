@@ -86,7 +86,7 @@ export function confirmationEmail(get) {
   const first = firstName(get('name'));
   const wantsSpot = get('wants_first_moms_group') !== '';
   const hello = first ? `Hi ${first},` : 'Hi,';
-  const opening = "Thank you for adding your name to Equip Homes with Stephanie Lammers. We're so glad you're here.";
+  const opening = "Thank you for joining Equip Homes with Stephanie Lammers. We're so glad you're here.";
   const facts = ['12 Tuesday nights, starting February 2', 'Live on video, from your own home'];
   const closing = 'Have a question? Just reply to this email.';
   const why =
@@ -104,7 +104,7 @@ export function confirmationEmail(get) {
   const html = `<!doctype html><html lang="en"><body style="margin:0;background:#f3eee7">
 <div style="max-width:520px;margin:0 auto;padding:40px 24px;font:18px/1.55 Figtree,Helvetica,Arial,sans-serif;color:#24211d">
 ${p('<b>Equip Homes</b> with Stephanie Lammers', 'font-size:16px')}
-<h1 style="margin:0 0 24px;font:400 40px/1.05 'Instrument Serif',Georgia,serif">You're on the list.</h1>
+<h1 style="margin:0 0 24px;font:400 40px/1.05 'Instrument Serif',Georgia,serif">Welcome to Equip Homes.</h1>
 ${p(hello)}
 ${p(opening)}
 ${p(middle.lead)}
@@ -115,5 +115,5 @@ ${p('Wildfire Leadership')}
 ${p(why, 'margin-top:36px;font-size:14px;color:#5c5750')}
 </div></body></html>`;
 
-  return { subject: "You're on the Equip Homes list", text, html };
+  return { subject: 'Welcome to Equip Homes', text, html };
 }
