@@ -87,7 +87,7 @@ export function confirmationEmail(get) {
   const wantsSpot = get('wants_first_moms_group') !== '';
   const hello = first ? `Hi ${first},` : 'Hi,';
   const opening = "Thank you for joining Equip Homes with Stephanie Lammers. We're so glad you're here.";
-  const facts = ['12 Tuesday nights, starting February 2', 'Live on video, from your own home'];
+  const facts = ['7 Tuesday nights, starting February 2', 'Live on video, from your own home'];
   const closing = 'Have a question? Just reply to this email.';
   const why =
     "You're getting this because this address was added at wildfireleadership.com/equip-homes. If that wasn't you, or you'd like to come off the list, reply and tell us.";
