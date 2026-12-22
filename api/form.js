@@ -7,6 +7,7 @@
 //   RESEND_API_KEY  required. A Resend key that can send from invest.wildfireleadership.com.
 //   FORM_TO         optional. Where submissions go. Default info@wildfireleadership.com.
 //   EQUIP_HOMES_CC  optional. Who else gets a copy of Equip Homes sign-ups (addresses, commas between).
+//   Equip Homes sign-ups can also go on a private list and get a confirmation: src/lib/equip-homes.js.
 //
 // Hidden fields the forms use (the same names formsubmit used):
 //   _subject  the email's subject line
@@ -23,14 +24,16 @@
 //     delivered, with "[Possible spam]" at the front of the subject, so the inbox can file it and
 //     a real inquiry is never lost.
 
-import { createHmac, timingSafeEqual } from 'node:crypto';
+import { createHash, createHmac, timingSafeEqual } from 'node:crypto';
+import { confirmationEmail, confirmationsOn, isEquipHomes, officeNotes, saveSignup } from '../src/lib/equip-homes.js';
 
 const FROM = 'Wildfire Leadership website <no-reply@invest.wildfireleadership.com>';
+const EQUIP_HOMES_FROM = 'Equip Homes <no-reply@invest.wildfireleadership.com>';
 const TO = process.env.FORM_TO || 'info@wildfireleadership.com';
 const isEmail = (s) => /^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(s);
 // Copies are chosen here by which page was filled in, never by anything the visitor can send.
 const copiesFor = (next) =>
-  /^\/equip-homes(?:[/?#]|$)/.test(next)
+  isEquipHomes(next)
     ? (process.env.EQUIP_HOMES_CC || '').split(',').map((s) => s.trim()).filter(isEmail)
     : [];
 const SITE_HOSTS = new Set(['wildfireleadership.com', 'www.wildfireleadership.com']);
@@ -119,20 +122,34 @@ const page = (title, body, status) =>
     { status, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } }
   );
 
-// No good stamp: the same answers, one button. Nothing the visitor wrote is lost. Its stamp is
-// already old enough, so pressing Send straight away works.
-const confirmPage = (data) => {
+// The visitor's answers in a form with one button, so nothing they wrote is lost. Its stamp is
+// already old enough, so pressing the button straight away works.
+const keptForm = (data, button) => {
   const kept = [...data.entries()]
     .filter(([k, v]) => k !== '_t' && typeof v === 'string' && v)
     .map(([k, v]) => `<input type="hidden" name="${escape(k)}" value="${escape(v.slice(0, MAX_FIELD))}">`)
     .join('');
-  return page(
+  return `<form action="/api/form" method="POST">${kept}<input type="hidden" name="_t" value="${makeStamp(Date.now() - STAMP_MIN_MS)}"><button type="submit">${button}</button></form>`;
+};
+
+// No good stamp: ask for one press.
+const confirmPage = (data) =>
+  page(
     'One more step',
     `<h1>One more step</h1><p>Press Send and your message is on its way to us.</p>
-<form action="/api/form" method="POST">${kept}<input type="hidden" name="_t" value="${makeStamp(Date.now() - STAMP_MIN_MS)}"><button type="submit">Send my message</button></form>`,
+${keptForm(data, 'Send my message')}`,
     200
   );
-};
+
+// An Equip Homes sign-up the office never got. She may be on the list; trying again only updates her row.
+const tryAgainPage = (data) =>
+  page(
+    'Not sent yet',
+    `<h1>That didn't go through yet.</h1><p>Your answers are still here. Please try once more.</p>
+${keptForm(data, 'Try again')}
+<p>Still stuck? Email <a href="mailto:info@wildfireleadership.com">info@wildfireleadership.com</a> and we'll add you.</p>`,
+    502
+  );
 
 // A stamp for FormGuard.astro.
 export function GET() {
@@ -150,6 +167,67 @@ const failPage = () =>
 <p><a href="javascript:history.back()">Go back to the form</a></p>`,
     502
   );
+
+// Sends one email through Resend. True if Resend took it.
+// With `once` (a key for this exact sign-up) Resend never sends it twice, so it is safe to try again when
+// Resend is busy, down or slow: a full room may be signing up in the same minute.
+const sendEmail = async (key, message, once) => {
+  for (const wait of once ? [700, 1_800, 0] : [0]) {
+    try {
+      const res = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json', ...(once && { 'Idempotency-Key': once }) },
+        body: JSON.stringify(message),
+        signal: AbortSignal.timeout(once ? 6_000 : 10_000),
+      });
+      if (res.ok) return true;
+      const repeat = once && res.status === 409;
+      // Already sent, from a double tap. The other 409 means the first copy is still on its way: ask again.
+      if (repeat && (await res.json().catch(() => ({}))).name === 'invalid_idempotent_request') return true;
+      // Log the status only, never what the person wrote.
+      console.error('form: Resend answered', res.status);
+      if (!repeat && res.status !== 429 && res.status < 500) return false;
+    } catch (err) {
+      console.error('form: Resend unreachable', err?.name);
+    }
+    if (wait) await new Promise((r) => setTimeout(r, wait));
+  }
+  return false;
+};
+
+// Equip Homes: on the list, then the office email, then her confirmation. In that order, because the
+// office email is how Stephanie finds out: without it nothing else is worth saying.
+const equipHomesSignup = async ({ key, data, get, next, office, spam }) => {
+  // A sign-up that reads like junk is still emailed, but nobody is added or written to until a person looks.
+  const canReply = isEmail(get('email'));
+  const canSave = !spam && canReply && get('name') !== '';
+  const saved = await saveSignup(get, { canSave, mayConfirm: confirmationsOn() });
+
+  const notes = officeNotes(saved, { canReply });
+  const once = createHash('sha256').update(`${get('_t')}\n${office.text}`).digest('hex');
+  const told = await sendEmail(
+    key,
+    {
+      ...office,
+      text: `${notes.join('\n')}\n\n${office.text}`,
+      html: `<p style="font:15px/1.5 system-ui,sans-serif">${notes.map(escape).join('<br>')}</p>${office.html}`,
+    },
+    `equip-homes-office/${once}`
+  );
+  if (!told) return tryAgainPage(data);
+
+  const confirmed =
+    saved.confirm &&
+    (await sendEmail(
+      key,
+      { from: EQUIP_HOMES_FROM, to: [get('email')], reply_to: process.env.EQUIP_HOMES_REPLY_TO || TO, ...confirmationEmail(get) },
+      `equip-homes-confirmation/${once}`
+    ));
+
+  // The thank-you only says to look for an email when one really went.
+  const [address, spot = ''] = next.split(/(?=#)/);
+  return redirect(confirmed ? `${address}${address.includes('?') ? '&' : '?'}mail=1${spot}` : next);
+};
 
 export async function POST(request) {
   if (Number(request.headers.get('content-length') || 0) > MAX_BYTES) return failPage();
@@ -190,7 +268,8 @@ export async function POST(request) {
   const replyTo = isEmail(email) ? email : undefined;
   const cc = copiesFor(next);
   const about = (get('_subject') || 'New inquiry from the Wildfire Leadership website').slice(0, 200);
-  const subject = looksLikeSpam(get) ? `[Possible spam] ${about}` : about;
+  const spam = looksLikeSpam(get);
+  const subject = spam ? `[Possible spam] ${about}` : about;
 
   const text = fields.map(([k, v]) => `${k}: ${v}`).join('\n\n');
   const html = `<table cellpadding="8" style="border-collapse:collapse;font:15px/1.5 system-ui,sans-serif">${fields
@@ -200,22 +279,8 @@ export async function POST(request) {
     )
     .join('')}</table>`;
 
-  try {
-    const res = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ from: FROM, to: [TO], cc: cc.length ? cc : undefined, reply_to: replyTo, subject, text, html }),
-      signal: AbortSignal.timeout(10_000),
-    });
-    if (!res.ok) {
-      // Log the status only, never what the person wrote.
-      console.error('form: Resend answered', res.status);
-      return failPage();
-    }
-  } catch (err) {
-    console.error('form: Resend unreachable', err?.name);
-    return failPage();
-  }
+  const office = { from: FROM, to: [TO], cc: cc.length ? cc : undefined, reply_to: replyTo, subject, text, html };
 
-  return redirect(next);
+  if (isEquipHomes(next)) return equipHomesSignup({ key, data, get, next, office, spam });
+  return (await sendEmail(key, office)) ? redirect(next) : failPage();
 }

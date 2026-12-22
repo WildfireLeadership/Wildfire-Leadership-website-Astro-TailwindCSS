@@ -5,7 +5,7 @@ can't tell you. Keep it short.
 
 ## Check your work
 
-- Build: `npm run build`. There are no automated tests, so the build is the only check.
+- Build: `npm run build`. The form handler has tests: `node --test tests/`. They send nothing.
 - Then open every page you changed at phone width (375px) and desktop width, and submit nothing real.
 
 ## How it goes live

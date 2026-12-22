@@ -5,7 +5,8 @@
  * (the same photos as her own website): a full-screen photo, a short promise, the first moms
  * group, and the form.
  *
- * The form posts to /api/form (emails info@wildfireleadership.com), like every form on this site.
+ * The form posts to /api/form (emails info@wildfireleadership.com), like every form on this site. It can
+ * also add her to a private list and send a confirmation: src/lib/equip-homes.js.
  * After sending, the same page shows the thank-you with the Ignite Your Year planner.
  * No payment here: paying to hold a spot is a separate page.
  * The words under the headline, in the weekly section and in the first-group section are
@@ -78,23 +79,28 @@ const seasons = ['Single', 'Married, no kids', 'Kids at home', 'Kids are grown',
         <div class="join-in">
           <h2>Add your name</h2>
           <p class="join-sub">Stephanie will share Equip Homes with you first.</p>
+          <p class="join-new" id="eh-new" hidden><a href="#eh">New here? See what Equip Homes is</a></p>
 
           <form action="/api/form" method="POST" id="eh-form">
             <input type="hidden" name="_subject" value="Equip Homes sign-up">
-            <input type="hidden" name="_next" value="/equip-homes?sent=true">
+            <input type="hidden" name="_next" value="/equip-homes?sent=true#thanks">
             <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
 
             <div class="field">
               <label for="eh-name">Your name</label>
               <input id="eh-name" name="name" type="text" autocomplete="name" autocapitalize="words" required maxlength="120">
+              <p class="error" id="eh-name-error" hidden>Please add your name.</p>
             </div>
             <div class="field">
               <label for="eh-email">Email</label>
-              <input id="eh-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="200">
+              <input id="eh-email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" required maxlength="200" aria-describedby="eh-email-fix">
+              <p class="error" id="eh-email-error" hidden>Please add your email, like name@example.com.</p>
+              <p class="fix" id="eh-email-fix" role="status"></p>
             </div>
             <div class="field">
               <label for="eh-phone">Cell phone <span>(optional)</span></label>
-              <input id="eh-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="40">
+              <input id="eh-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="40" aria-describedby="eh-phone-note">
+              <p class="note" id="eh-phone-note">If you add it, we may text you about Equip Homes.</p>
             </div>
 
             <fieldset>
@@ -104,6 +110,7 @@ const seasons = ['Single', 'Married, no kids', 'Kids at home', 'Kids are grown',
                   <label class="chip"><input type="radio" name="season_of_life" value={s} required><span>{s}</span></label>
                 ))}
               </div>
+              <p class="error" id="eh-season-error" hidden>Please pick the one that fits best.</p>
             </fieldset>
 
             <label class="spot">
@@ -141,6 +148,7 @@ const seasons = ['Single', 'Married, no kids', 'Kids at home', 'Kids are grown',
         <p class="mark">Equip Homes <span>with Stephanie Lammers</span></p>
         <h1 tabindex="-1">You're on the list.</h1>
         <p class="lead">Thank you<span id="thanks-name"></span>. Stephanie will be in touch soon, and moms who asked for a spot will hear from her in January.</p>
+        <p class="lead" id="thanks-mail" hidden>We just sent you an email with the details. If it isn't there in a few minutes, check your spam folder.</p>
         <div class="gift">
           <h2>A gift to start your new year</h2>
           <p>Ignite Your Year walks you through looking back on 2026 and choosing what matters most for 2027. Set aside 30 to 45 minutes.</p>
@@ -157,10 +165,13 @@ const seasons = ['Single', 'Married, no kids', 'Kids at home', 'Kids are grown',
   const KEY = 'eh-first-name';
   const form = document.getElementById('eh-form') as HTMLFormElement;
 
-  if (new URLSearchParams(location.search).get('sent') === 'true') {
+  const params = new URLSearchParams(location.search);
+  if (params.get('sent') === 'true') {
     document.getElementById('ask')!.hidden = true;
     const thanks = document.getElementById('thanks')!;
     thanks.hidden = false;
+    // The server adds this only when the confirmation really went.
+    document.getElementById('thanks-mail')!.hidden = params.get('mail') !== '1';
     try {
       const first = sessionStorage.getItem(KEY);
       if (first) document.getElementById('thanks-name')!.textContent = `, ${first}`;
@@ -170,6 +181,83 @@ const seasons = ['Single', 'Married, no kids', 'Kids at home', 'Kids are grown',
     // A fresh scan or refresh should bring back the form.
     history.replaceState(null, '', '/equip-homes');
   }
+
+  // Stephanie shares the link that opens right at the form, so offer newcomers the page above it.
+  if (location.hash === '#join') document.getElementById('eh-new')!.hidden = false;
+
+  // What is missing, in words beside the field. Without script the browser's own messages show instead.
+  form.noValidate = true;
+  const name = form.elements.namedItem('name') as HTMLInputElement;
+  const email = form.elements.namedItem('email') as HTMLInputElement;
+  const season = form.querySelectorAll<HTMLInputElement>('[name="season_of_life"]');
+  const checks = [
+    { at: name, error: 'eh-name-error', ok: () => name.value.trim() !== '' },
+    { at: email, error: 'eh-email-error', ok: () => email.value.trim() !== '' && email.checkValidity() && /\.[^.@\s]+$/.test(email.value.trim()) },
+    { at: season[0], error: 'eh-season-error', ok: () => [...season].some((s) => s.checked) },
+  ];
+  const mark = (c: (typeof checks)[number], bad: boolean) => {
+    document.getElementById(c.error)!.hidden = !bad;
+    if (bad) c.at.setAttribute('aria-invalid', 'true');
+    else c.at.removeAttribute('aria-invalid');
+    // Tied to the field only while it is wrong: a screen reader reads tied words even when they are hidden.
+    const tied = (c.at.getAttribute('aria-describedby') || '').split(' ').filter((id) => id && id !== c.error);
+    if (bad) tied.unshift(c.error);
+    if (tied.length) c.at.setAttribute('aria-describedby', tied.join(' '));
+    else c.at.removeAttribute('aria-describedby');
+  };
+  form.addEventListener('input', () => checks.forEach((c) => c.ok() && mark(c, false)));
+
+  const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+  const buttonWords = button.textContent;
+  let sending = false;
+  // On the document, so it runs before FormGuard's own submit step, which sends the form itself.
+  document.addEventListener('submit', (e) => {
+    if (e.target !== form) return;
+    const wrong = checks.filter((c) => !c.ok());
+    if (sending || wrong.length) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+    }
+    if (sending) return;
+    checks.forEach((c) => mark(c, wrong.includes(c)));
+    if (wrong.length) return wrong[0].at.focus();
+    sending = true;
+    button.textContent = 'Adding your name…';
+    // Still here after this long: the signal dropped or she pressed Stop. Let her tap again.
+    setTimeout(ready, 20_000);
+  }, true);
+  const ready = () => {
+    sending = false;
+    button.textContent = buttonWords;
+  };
+  window.addEventListener('pageshow', ready);
+
+  // A slip in the email means she never hears from us, so offer the likely fix. She decides.
+  const SLIPS: Record<string, string> = {
+    'gmial.com': 'gmail.com', 'gmal.com': 'gmail.com', 'gmai.com': 'gmail.com', 'gnail.com': 'gmail.com', 'gamil.com': 'gmail.com', 'gmail.co': 'gmail.com',
+    'yaho.com': 'yahoo.com', 'yahooo.com': 'yahoo.com', 'hotmial.com': 'hotmail.com', 'hotmal.com': 'hotmail.com',
+    'outlok.com': 'outlook.com', 'iclod.com': 'icloud.com', 'icoud.com': 'icloud.com',
+  };
+  const fix = document.getElementById('eh-email-fix')!;
+  const suggest = () => {
+    fix.textContent = '';
+    const [, who, domain] = /^([^@\s]+)@([^@\s]+)$/.exec(email.value.trim()) || [];
+    if (!who) return;
+    const typed = domain.toLowerCase();
+    const ending = typed.replace(/\.(con|cmo|ocm|vom|comm)$/, '.com');
+    const better = SLIPS[ending] || ending;
+    if (better === typed) return;
+    const use = document.createElement('button');
+    use.type = 'button';
+    use.textContent = `Did you mean ${who}@${better}?`;
+    use.addEventListener('click', () => {
+      email.value = `${who}@${better}`;
+      fix.textContent = '';
+      email.focus();
+    });
+    fix.append(use);
+  };
+  email.addEventListener('change', suggest);
 
   // The name in the subject line, so the inbox reads as a list of women.
   form.addEventListener('submit', () => {
@@ -255,7 +343,7 @@ const seasons = ['Single', 'Married, no kids', 'Kids at home', 'Kids are grown',
   .join-in { max-width: 34rem; margin: 0 auto; }
   .join h2 { font-size: clamp(2.6rem, 11vw, 3.4rem); line-height: 1; }
   .join-sub { font-size: 1.125rem; margin-top: 0.7rem; color: var(--soft); }
-  form { margin-top: 2.25rem; display: grid; gap: 1.5rem; }
+  form { margin-top: 2.25rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
   .field label, legend { display: block; font-weight: 500; font-size: 1.0625rem; margin-bottom: 0.5rem; }
   .field label span { color: var(--soft); font-weight: 400; }
   .field input, textarea {
@@ -263,6 +351,12 @@ const seasons = ['Single', 'Married, no kids', 'Kids at home', 'Kids are grown',
     border: 1.5px solid #9a948b; border-radius: 10px; transition: border-color 0.15s;
   }
   textarea { resize: vertical; display: block; }
+  .field input[aria-invalid] { border-color: #a3301f; }
+  .error { margin-top: 0.5rem; font-size: 1.0625rem; font-weight: 500; color: #a3301f; }
+  .field .note { margin-top: 0.5rem; font-size: 1rem; line-height: 1.45; color: var(--soft); }
+  .join-new { margin-top: 0.4rem; font-size: 1.125rem; }
+  .join-new a { display: inline-block; padding: 0.6rem 0; color: var(--slate); font-weight: 500; text-decoration: underline; text-underline-offset: 0.2em; }
+  .join-new a:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; border-radius: 4px; }
   .field input:hover, textarea:hover { border-color: var(--ink); }
   .field input:focus-visible, textarea:focus-visible { outline: 3px solid var(--ring); border-color: var(--slate); }
 
@@ -287,13 +381,18 @@ const seasons = ['Single', 'Married, no kids', 'Kids at home', 'Kids are grown',
   .words strong { display: block; font-weight: 600; font-size: 1.125rem; line-height: 1.3; }
   .words > span { display: block; margin-top: 0.35rem; font-size: 1.0625rem; line-height: 1.45; color: var(--soft); }
 
-  button {
+  .fix :global(button) {
+    width: auto; margin-top: 0.4rem; padding: 0.6rem 0; background: none; color: var(--slate-deep); font-size: 1.0625rem; font-weight: 600;
+    text-align: left; text-decoration: underline; text-underline-offset: 0.2em; overflow-wrap: anywhere; border-radius: 4px; cursor: pointer;
+  }
+  .fix :global(button:focus-visible) { outline: 3px solid var(--ring); }
+  button[type='submit'] {
     display: block; width: 100%; background: var(--slate); color: #fff; font-weight: 600; font-size: 1.1875rem;
     padding: 1.15rem; border-radius: 999px; cursor: pointer; transition: background 0.15s, transform 0.1s;
   }
-  button:hover { background: var(--slate-deep); }
-  button:active { transform: scale(0.985); }
-  button:focus-visible { outline: 3px solid var(--ring); outline-offset: 3px; }
+  button[type='submit']:hover { background: var(--slate-deep); }
+  button[type='submit']:active { transform: scale(0.985); }
+  button[type='submit']:focus-visible { outline: 3px solid var(--ring); outline-offset: 3px; }
   .small { font-size: 1rem; line-height: 1.45; text-align: center; color: var(--soft); text-wrap: balance; margin-top: -0.4rem; }
 
   /* Close: the family */
@@ -303,7 +402,9 @@ const seasons = ['Single', 'Married, no kids', 'Kids at home', 'Kids are grown',
   .close p { position: absolute; z-index: 1; left: 1.5rem; right: 1.5rem; bottom: 1.75rem; font-family: 'Instrument Serif', Georgia, serif; font-size: 1.9rem; line-height: 1.1; }
   .close p span { display: block; font-family: Figtree, sans-serif; font-size: 1rem; margin-top: 0.4rem; opacity: 0.9; }
 
-  /* Thank-you */
+  /* Thank-you. The #thanks in the address shows it even with scripts off. */
+  .eh:has(#thanks:target) #ask { display: none; }
+  #thanks[hidden]:target { display: block; }
   .thanks-photo :global(img) { width: 100%; height: 46svh; object-fit: cover; object-position: 50% 26%; display: block; }
   .thanks-words { padding: 2.25rem 1.5rem 4rem; max-width: 36rem; margin: 0 auto; }
   .thanks-words h1 { font-size: clamp(3rem, 13vw, 4rem); line-height: 1; margin-top: 0.5rem; outline: none; }

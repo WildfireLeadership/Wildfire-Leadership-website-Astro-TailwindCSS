@@ -1,5 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": { "api/form.js": { "maxDuration": 60 } },
   "headers": [
     {
       "source": "/_astro/(.*)",
