@@ -36,3 +36,6 @@ can't tell you. Keep it short.
 
 - Short, warm and plain. No em dashes, no emoji.
 - Don't invent quotes, numbers, partner names or dates. Leave a clear placeholder and say so.
+
+Before deciding: `docs/PRODUCT.md` (why), `docs/DESIGN.md` (look and words), `docs/SECURITY.md` (what to protect).
+To check a change end to end, use the `verify` skill.
