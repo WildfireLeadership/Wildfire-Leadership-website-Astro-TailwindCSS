@@ -22,6 +22,14 @@ const facilitatedIsStripe = isStripeConfigured(stripeLinks.missionPortrait.facil
 
 const faqs = [
   {
+    q: "What is a Mission Portrait™, and who makes it?",
+    a: "The Mission Portrait™ is a one-page visual guide to your core values, vision, and mission. It was created by Wildfire Leadership, the company founded by Bill and Stephanie Lammers. Each one holds five things: your core values, your vision, your mission, a short slogan, and a passage or quote, all set over an image you choose.",
+  },
+  {
+    q: "Is a Mission Portrait™ a photograph?",
+    a: "No. It isn't a photo session or a missionary portrait. It is a designed page built from your own words, made to remind you each day who you are and the difference you want to make.",
+  },
+  {
     q: "How long does the Mission Portrait™ take?",
     a: "The self-guided workbook takes about 1 hour. The facilitated option is a focused 60-minute virtual session with a Certified Facilitator who guides you through the process.",
   },
@@ -49,10 +57,12 @@ const jsonLd = [
     '@type': 'Service',
     '@id': `${abs(path)}#service`,
     name: 'Mission Portrait™',
+    alternateName: 'Wildfire Leadership Mission Portrait',
+    brand: provider,
     serviceType: 'Purpose discovery',
     url: abs(path),
     image: abs('/images/mission-portrait-what.png'),
-    description: 'A custom-tailored, one-page visual guide to your core values, vision, and mission: a daily reminder of who you are and the difference you want to make.',
+    description: 'Created by Wildfire Leadership: a custom-tailored, one-page visual guide to your core values, vision, and mission. A daily reminder of who you are and the difference you want to make.',
     provider,
     audience: { '@type': 'Audience', audienceType: 'Students, individuals, couples, families, and organizations' },
     offers: [
@@ -81,7 +91,8 @@ const jsonLd = [
 <BaseLayout
   heroImage={heroMain}
   title="Mission Portrait™"
-  description="A one-page visual guide to your values, vision, and mission. Create your Mission Portrait™ self-guided for $35 or with a Certified Facilitator for $299."
+  fullTitle="Mission Portrait™ by Wildfire Leadership: Your Purpose on One Page"
+  description="The Mission Portrait™ by Wildfire Leadership is a one-page visual guide to your values, vision, and mission. $35 self-guided, or $299 with a Certified Facilitator."
   breadcrumbs={[{ name: 'Mission Portrait™', path }]}
   jsonLd={jsonLd}
 >
@@ -111,7 +122,7 @@ const jsonLd = [
   <SplitSection
     label="The Tool"
     title='What is a<br/><em>Mission Portrait™?</em>'
-    description="A Wildfire innovative tool, the custom-tailored Mission Portrait™ is a daily visual reminder of who you are and your mission. This compass points you toward your purpose of making a difference in other's lives."
+    description="The Mission Portrait™ is a one-page visual guide to your core values, vision, and mission, created by Wildfire Leadership. It is made from your own words, as a daily reminder of who you are. Think of it as a compass that points you toward making a difference in the lives of others."
     image={missionPortraitGraphic}
     imageKind="graphic"
     imageAlpha
@@ -119,7 +130,9 @@ const jsonLd = [
     imagePosition="right"
     bg="white"
     link={{ text: "See how it works", href: "#how-it-works" }}
-  />
+  >
+    <p class="reveal reveal-d4 mt-8 text-base text-stone leading-relaxed">Want to try it on paper first? Read our free guide to <a href="/personal-mission-statement" class="text-ember underline underline-offset-4 hover:text-charcoal transition-colors duration-300">writing a personal mission statement</a>.</p>
+  </SplitSection>
 
   <!-- ===== HOW IT WORKS ===== -->
   <section id="how-it-works" class="relative py-24 md:py-32 bg-warm-white">

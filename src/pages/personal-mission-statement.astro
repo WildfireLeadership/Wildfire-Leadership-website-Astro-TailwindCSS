@@ -1,0 +1,196 @@
+---
+/**
+ * A free guide: write a personal mission statement on one page. The five parts
+ * and their meanings come from Wildfire's own Mission Portrait™ layout graphic
+ * (mission-portrait-framework.png, shown on /schools and /colleges). The example
+ * is Sarah's real portrait, word for word.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CallToAction from '../components/CallToAction.astro';
+import FaqList from '../components/FaqList.astro';
+import Img from '../components/Img.astro';
+import { abs, faqPage, provider, type Faq } from '../data/site';
+import portraitSarah from '../assets/images/portrait-sarah-full.png';
+
+const path = '/personal-mission-statement/';
+const title = 'How to Write a Personal Mission Statement on One Page';
+const description =
+  'A free guide from Wildfire Leadership. Put your core values, vision, and mission on one page, with a question for each part and a real example.';
+
+const parts = [
+  {
+    name: 'Core values',
+    meaning: 'Who you are, and what makes you different from the next person.',
+    ask: 'Which four words would the people who know you best use for you on a good day?',
+    example: 'Family oriented. Authentic. Loyal. Passionate.',
+  },
+  {
+    name: 'Vision',
+    meaning: 'Your why: your purpose, and the impact you want to make in the lives of others.',
+    ask: 'Whose life do you want to be better because of you, and how?',
+    example: 'To encourage and lead those around me to live fulfilled, purposeful and authentic lives.',
+  },
+  {
+    name: 'Mission',
+    meaning: 'Your how: the way you are going to live out your vision.',
+    ask: 'What will you do, starting with an ordinary week, to make that vision real?',
+    example: 'Have the courage to brave the wilderness, let go of fear and truly live.',
+  },
+  {
+    name: 'ID or slogan',
+    meaning: 'A word or phrase that brings you back to focus or gets you back on track.',
+    ask: 'What short line would you want to hear on a hard day?',
+    example: 'Have the courage to show up.',
+  },
+  {
+    name: 'Passage or quote',
+    meaning: 'Words that speak to your mission or vision.',
+    ask: 'Which line do you keep coming back to?',
+    example: 'There is no courage without vulnerability.',
+  },
+];
+
+const faqs: Faq[] = [
+  {
+    q: 'What is the difference between a mission and a vision?',
+    a: 'Vision is your why: the impact you want to make in the lives of others. Mission is your how: the way you are going to live that out. Write the vision first, then the mission.',
+  },
+  {
+    q: 'How long should a personal mission statement be?',
+    a: "One sentence is enough. Sarah's mission, the example on this page, is 14 words. If you can't remember it, it is too long to help you.",
+  },
+  {
+    q: 'Can a couple, a family, or a team do this together?',
+    a: 'Yes. Let each person write their own page first, then write one together. We also lead a <a href="/family-mission-portrait">Marriage &amp; Family Mission Portrait™ workshop</a> and <a href="/workshops">workshops for teams</a>.',
+  },
+  {
+    q: 'Is there a tool that puts it on one page for me?',
+    a: 'Yes. The <a href="/mission-portrait">Mission Portrait™</a> by Wildfire Leadership guides you through these five parts and turns your answers into a designed, one-page visual. It is $35 self-guided, or $299 for a 60-minute virtual session with a Certified Facilitator.',
+  },
+];
+
+const jsonLd = [
+  {
+    '@type': 'Article',
+    '@id': `${abs(path)}#article`,
+    headline: title,
+    description,
+    url: abs(path),
+    image: abs('/images/mission-portrait-what.png'),
+    author: provider,
+    publisher: provider,
+    isAccessibleForFree: true,
+    about: { '@id': `${abs('/mission-portrait/')}#service` },
+  },
+  faqPage(path, faqs),
+];
+---
+
+<BaseLayout
+  title={title}
+  fullTitle="How to Write a Personal Mission Statement | Wildfire Leadership"
+  description={description}
+  breadcrumbs={[{ name: 'Personal Mission Statement', path }]}
+  jsonLd={jsonLd}
+>
+
+  <!-- Force header-light for light hero -->
+  <script>document.getElementById('site-header')?.classList.add('header-light');</script>
+
+  <PageHero
+    variant="light"
+    title='Write your mission<br/><em>on one page</em>'
+    subtitle="A free guide to writing a personal mission statement you will use. All you need is a pen, a sheet of paper, and some quiet time."
+  />
+
+  <!-- ===== THE SHORT ANSWER ===== -->
+  <section class="relative py-20 md:py-28 bg-warm-white">
+    <div class="max-w-[1400px] mx-auto px-5 md:px-8">
+      <div class="grid lg:grid-cols-3 gap-10 lg:gap-20">
+        <h2 class="reveal font-display text-3xl md:text-4xl lg:text-5xl text-charcoal leading-[1.1]">
+          The short <em>answer.</em>
+        </h2>
+        <div class="lg:col-span-2 max-w-2xl space-y-5 text-base md:text-lg text-charcoal/80 leading-relaxed">
+          <p class="reveal">A personal mission statement is one sentence that says how you will live out what matters most to you.</p>
+          <p class="reveal reveal-d1">It works best next to the things that shape it. So we put five parts on one page: your core values, your vision, your mission, a short slogan, and a quote. Then you put the page where you will see it every day.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== THE FIVE PARTS ===== -->
+  <section class="relative py-20 md:py-28 bg-white">
+    <div class="max-w-[1400px] mx-auto px-5 md:px-8">
+      <h2 class="reveal font-display text-3xl md:text-4xl lg:text-5xl text-charcoal leading-[1.1] mb-4">
+        Five parts, <em>in this order.</em>
+      </h2>
+      <p class="reveal reveal-d1 text-base md:text-lg text-stone leading-relaxed max-w-2xl mb-12">
+        Write your answer to each question. The examples are from Sarah's finished Mission Portrait™, shown below.
+      </p>
+      <ol class="divide-y divide-sand/70 border-y border-sand/70">
+        {parts.map((p, i) => (
+          <li class="reveal grid lg:grid-cols-3 gap-4 lg:gap-20 py-8 md:py-10">
+            <div>
+              <p class="font-display text-2xl text-ember mb-1" aria-hidden="true">{i + 1}</p>
+              <h3 class="font-display text-2xl md:text-3xl text-charcoal">{p.name}</h3>
+            </div>
+            <div class="lg:col-span-2 max-w-2xl text-base text-charcoal/80 leading-relaxed space-y-3">
+              <p>{p.meaning}</p>
+              <p class="text-charcoal font-medium">{p.ask}</p>
+              <p class="text-stone">Sarah's: {p.example}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== THE EXAMPLE ===== -->
+  <section class="relative py-20 md:py-28 bg-cream">
+    <div class="max-w-[1400px] mx-auto px-5 md:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+        <div class="reveal rounded-xl overflow-hidden">
+          <Img
+            src={portraitSarah}
+            alt="Sarah's finished Mission Portrait™ over a field of daisies, with her core values, slogan, mission, vision and quote"
+            widths={[400, 640, 960, 1280]}
+            sizes="(min-width: 1400px) 628px, (min-width: 1024px) 44vw, calc(100vw - 40px)"
+            kind="graphic"
+            alpha
+            class="w-full h-auto"
+          />
+        </div>
+        <div>
+          <h2 class="reveal font-display text-3xl md:text-4xl lg:text-5xl text-charcoal leading-[1.1]">
+            What one page <em>looks like.</em>
+          </h2>
+          <p class="reveal reveal-d1 mt-6 text-base md:text-lg text-charcoal/80 leading-relaxed">
+            This is Sarah's. All five parts fit on one page, over a picture she can keep in sight. Yours can be handwritten. What matters is that the words are your own and you see them often.
+          </p>
+          <p class="reveal reveal-d2 mt-5 text-base md:text-lg text-charcoal/80 leading-relaxed">
+            When you have a big decision to make, read your page first. When something on it stops being true, change it.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="relative py-20 md:py-28 bg-warm-white">
+    <div class="max-w-3xl mx-auto px-5 md:px-8">
+      <h2 class="reveal font-display text-3xl md:text-4xl lg:text-5xl text-charcoal leading-[1.1] mb-10">
+        Common <em>questions.</em>
+      </h2>
+      <FaqList faqs={faqs} />
+    </div>
+  </section>
+
+  <CallToAction
+    title='Want it designed<br/><em class="ember-gradient">for you?</em>'
+    description="The Mission Portrait™ walks you through all five parts and turns your answers into a one-page visual of your own."
+    buttonText="See the Mission Portrait"
+    buttonHref="/mission-portrait"
+  />
+
+</BaseLayout>

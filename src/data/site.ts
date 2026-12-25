@@ -20,6 +20,7 @@ export const ORG_NAME = 'Wildfire Leadership';
 export const ORG_LEGAL_NAME = 'Wildfire Leadership, LLC';
 export const EMAIL = 'info@wildfireleadership.com';
 export const INSTAGRAM_URL = 'https://www.instagram.com/wildfireleadership/';
+export const LINKEDIN_URL = 'https://www.linkedin.com/company/wildfireleadership/';
 export const INVEST_URL = 'https://invest.wildfireleadership.com';
 export const IGNITE_URL = 'https://www.theigniteacademy.org/';
 export const STEPHANIE_SITE_URL = 'https://www.stephanielammers.com/';
@@ -61,7 +62,7 @@ export const organization = {
     addressRegion: 'SC',
     addressCountry: 'US',
   },
-  sameAs: [INSTAGRAM_URL],
+  sameAs: [INSTAGRAM_URL, LINKEDIN_URL],
   founder: [
     { '@type': 'Person', '@id': ids.bill, name: 'Bill Lammers' },
     { '@type': 'Person', '@id': ids.stephanie, name: 'Stephanie Lammers' },
