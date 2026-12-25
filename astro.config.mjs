@@ -9,7 +9,7 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   site: 'https://www.wildfireleadership.com',
   // /pricing and /equip-homes are for sending to people, not for search (noindex on the pages too).
-  integrations: [sitemap({ filter: (page) => !/\/(pricing|equip-homes)\/$/.test(page) })],
+  integrations: [sitemap({ filter: (page) => !/\/(pricing|equip-homes|equip-homes\/(privacy|help))\/$/.test(page) })],
   vite: {
     plugins: [tailwindcss()]
   }
